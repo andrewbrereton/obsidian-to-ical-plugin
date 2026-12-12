@@ -34,6 +34,6 @@
     "version": "bun version-bump.mjs && git add manifest.json versions.json"
   },
   "dependencies": {
-    "@octokit/rest": "^22.0.0"
+    "@octokit/rest": "^22.0.1"
   }
 }
