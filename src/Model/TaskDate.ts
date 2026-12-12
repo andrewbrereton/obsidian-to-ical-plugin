@@ -1,3 +1,5 @@
+import { matchNotAfter, replaceNotAfter } from '../RegExpNotAfter';
+
 export class TaskDate {
   date: Date;
   name: TaskDateName;
@@ -94,8 +96,28 @@ function convertDataviewToEmoji(markdown: string): string {
 const dayPlannerTimeRegExp = /\b(\d{1,2}(?::\d{2})?(?::\d{2})?\s*[ap]m|\d{1,2}(?::\d{2})?(?::\d{2})?)(?:\s*-\s*(\d{1,2}(?::\d{2})?(?::\d{2})?\s*[ap]m|\d{1,2}(?::\d{2})?(?::\d{2})?))?\b/i;
 
 // Inline mode: require HH:MM or H[H][AM/PM] so plain numbers in descriptions don't
-// match. The lookbehind blocks digits inside dates like "2026-04-20".
-const inlineTimeRegExp = /\b(?<!\d{4}-(?:\d{2}-)?)(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m)(?:\s*-\s*(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m))?\b/i;
+// match. inlineTimeNotAfter blocks digits inside dates like "2026-04-20".
+const inlineTimeRegExp = /\b(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m)(?:\s*-\s*(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m))?\b/i;
+const inlineTimeNotAfter = /\d{4}-(?:\d{2}-)?$/;
+
+// A time (or time range) written directly after a date, e.g. "📅 2026-12-16 10:00 - 11:00"
+// or "[due:: 2026-12-16] 10:00". This is the task's own time, so it wins over any
+// time mentioned elsewhere in the text, such as "Prep for the 2pm review" (#247).
+// Dates that record when something happened to the task (created ➕, done ✅,
+// cancelled ❌) don't count: a time after one of those isn't when the task is.
+// Group 1 is the date (and closing bracket), group 2 the start, group 3 the end.
+const timeAfterDateRegExp = /(\d{4}-\d{2}-\d{1,2}\]?)\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m)(?:\s*-\s*(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m))?\b/i;
+
+const timeAfterDateNotAfter = /(?:(?:➕|✅|❌)\s?|\[(?:created|completion|cancelled)::\s?)$/i;
+
+export function hasTimeAfterDate(markdown: string): boolean {
+  return matchNotAfter(markdown, timeAfterDateRegExp, timeAfterDateNotAfter) !== null;
+}
+
+// Removes every time written directly after a date, keeping the date itself.
+export function removeTimesAfterDates(markdown: string): string {
+  return replaceNotAfter(markdown, timeAfterDateRegExp, timeAfterDateNotAfter, (match) => match[1]);
+}
 
 export function getTaskDatesFromMarkdown(markdown: string, dateOverride: Date|null): TaskDate[] {
   // Convert Dataview Format to Emoji Format
@@ -103,7 +125,7 @@ export function getTaskDatesFromMarkdown(markdown: string, dateOverride: Date|nu
 
   // If we have an override date, then just use that instead of trying to derive them
   if (dateOverride !== null) {
-    return extractTimeRange(markdown, dateOverride, dayPlannerTimeRegExp);
+    return extractTimeRange(dateOverride, markdown.match(dayPlannerTimeRegExp));
   }
 
   const dateRegExp = /(?<emoji>➕|⏳|🛫|📅|✅)?\s?(?<year>\d{4})-(?<month>\d{2})-(?<day>\d{1,2})\b/gi;
@@ -128,24 +150,28 @@ export function getTaskDatesFromMarkdown(markdown: string, dateOverride: Date|nu
     });
 
   if (taskDates.length > 0) {
-    taskDates.push(...extractTimeRange(markdown, taskDates[0].date, inlineTimeRegExp));
+    const timeAfterDate = matchNotAfter(markdown, timeAfterDateRegExp, timeAfterDateNotAfter);
+    taskDates.push(...(timeAfterDate
+      ? createTimeRange(taskDates[0].date, timeAfterDate[2], timeAfterDate[3])
+      : extractTimeRange(taskDates[0].date, matchNotAfter(markdown, inlineTimeRegExp, inlineTimeNotAfter))));
   }
 
   return taskDates;
 }
 
-function extractTimeRange(markdown: string, baseDate: Date, regExp: RegExp): TaskDate[] {
-  const match = markdown.match(regExp);
-
+function extractTimeRange(baseDate: Date, match: RegExpMatchArray | null): TaskDate[] {
   if (!match) {
     return [];
   }
 
-  const timeStartString = match[1];
-  const timeEndString = match[2] ?? calculateEndTime(timeStartString);
+  return createTimeRange(baseDate, match[1], match[2]);
+}
 
-  const timeStart = createTimeDate(baseDate, timeStartString);
-  const timeEnd = createTimeDate(baseDate, timeEndString);
+function createTimeRange(baseDate: Date, start: string, end: string | undefined): TaskDate[] {
+  const timeStart = createTimeDate(baseDate, start);
+  const timeEnd = end !== undefined
+    ? createTimeDate(baseDate, end)
+    : addMinutes(timeStart, DEFAULT_EVENT_DURATION_MINUTES);
 
   return [
     new TaskDate(timeStart, TaskDateName.TimeStart),
@@ -153,42 +179,14 @@ function extractTimeRange(markdown: string, baseDate: Date, regExp: RegExp): Tas
   ];
 }
 
-function calculateEndTime(startTime: string): string {
-  // Handle AM/PM and convert to 24-hour time for calculation if needed
-  const isPM = startTime.toLowerCase().includes('pm');
-  let [hour, minute] = startTime.replace(/(am|pm)/i, '').split(':').map(Number);
+// A start time with no end time gets this duration. Done with Date arithmetic
+// so an end past midnight rolls to the next day (#243).
+const DEFAULT_EVENT_DURATION_MINUTES = 30;
 
-  if (isNaN(minute)) minute = 0; // If no minutes then set it to 0
-
-  if (isPM && hour < 12) hour += 12; // Convert PM to 24-hour
-  if (!isPM && hour === 12) hour = 0; // Handle 12 AM as 00:00
-
-  let endMinute = minute + 30;
-  let endHour = hour;
-
-  if (endMinute >= 60) {
-    endMinute -= 60;
-    endHour += 1;
-  }
-
-  // Convert back to 12-hour format if needed, and adjust AM/PM
-  let endAMPM = 'AM';
-  if (endHour >= 12) {
-    endAMPM = 'PM';
-    if (endHour > 12) {
-      endHour -= 12;
-    }
-  }
-
-  if (endHour === 0) {
-    // Midnight to 12 AM
-    endHour = 12;
-  }
-
-  // Ensure two digits for minute
-  const endMinuteStr = endMinute.toString().padStart(2, '0');
-
-  return `${endHour}:${endMinuteStr} ${endAMPM}`;
+function addMinutes(date: Date, minutes: number): Date {
+  const result = new Date(date.getTime());
+  result.setMinutes(result.getMinutes() + minutes);
+  return result;
 }
 
 function createTimeDate(dateOverride: Date, timeString: string): Date {

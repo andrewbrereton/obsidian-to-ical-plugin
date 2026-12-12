@@ -336,6 +336,24 @@ class SettingsManager {
     void this.saveSettings();
   }
 
+  public get isAllDayFormattingEnabled(): boolean {
+    return this.settings.isAllDayFormattingEnabled;
+  }
+
+  public set isAllDayFormattingEnabled(isAllDayFormattingEnabled: boolean) {
+    this.settings.isAllDayFormattingEnabled = isAllDayFormattingEnabled;
+    void this.saveSettings();
+  }
+
+  public get isIncludeTimezone(): boolean {
+    return this.settings.isIncludeTimezone;
+  }
+
+  public set isIncludeTimezone(isIncludeTimezone: boolean) {
+    this.settings.isIncludeTimezone = isIncludeTimezone;
+    void this.saveSettings();
+  }
+
   public get isAlarmsEnabled(): boolean {
     return this.settings.isAlarmsEnabled;
   }

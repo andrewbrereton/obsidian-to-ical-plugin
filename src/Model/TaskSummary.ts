@@ -1,4 +1,16 @@
-export function getSummaryFromMarkdown(markdown: string, howToParseInternalLinks: string): string {
+import { hasTimeAfterDate, removeTimesAfterDates } from './TaskDate';
+import { replaceNotAfter } from '../RegExpNotAfter';
+
+export function getSummaryFromMarkdown(markdown: string, howToParseInternalLinks: string, isDayPlannerTask = false): string {
+  // A time written directly after a date is the task's time (see TaskDate), so remove
+  // just that and keep any other time in the text, such as "Prep for the 2pm review".
+  // Done first, while every date is still in the text. Day Planner tasks take their
+  // time from the start of the line, so they keep the old behaviour below.
+  const isTimeAfterDate = !isDayPlannerTask && hasTimeAfterDate(markdown);
+  if (isTimeAfterDate) {
+    markdown = removeTimesAfterDates(markdown);
+  }
+
   // Remove recurring task information
   // TODO: Maybe instead of removing the recurring task information, this should support recurring tasks
   markdown = removeRecurringDates(markdown);
@@ -36,7 +48,9 @@ export function getSummaryFromMarkdown(markdown: string, howToParseInternalLinks
   // Strip inline time ranges (e.g. "17:00-19:00") only when a date is also present,
   // since TaskDate has anchored that time to the date and produced TimeStart/TimeEnd.
   // Must run before removeDates so the date is still visible for the check.
-  markdown = removeTimeRanges(markdown);
+  if (!isTimeAfterDate) {
+    markdown = removeTimeRanges(markdown);
+  }
 
   // Remove any leftover dates
   markdown = removeDates(markdown);
@@ -121,8 +135,9 @@ function removeTimeRanges(markdown: string): string {
     return markdown;
   }
 
-  const regExp = /\s*\b(?<!\d{4}-(?:\d{2}-)?)(?:\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m)(?:\s*-\s*(?:\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m))?\b\s*/gi;
-  return markdown.replace(regExp, ' ');
+  const regExp = /\s*\b(?:\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m)(?:\s*-\s*(?:\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m))?\b\s*/gi;
+  // Leaves alone digits inside dates like "2026-04-20".
+  return replaceNotAfter(markdown, regExp, /\d{4}-(?:\d{2}-)?$/, () => ' ');
 }
 
 function trimWhitespace(markdown: string): string {

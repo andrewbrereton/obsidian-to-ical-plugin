@@ -23,13 +23,29 @@ ensureCleanBranch() {
     echo "Confirmed: No uncommitted changes to tracked files"
   fi
 
-  # Check for not pushed changes
-  if git fetch origin main && [ -n "$(git cherry -v origin/main)" ]
+  if ! git fetch origin main
   then
-    echo "Error: There are changes not pushed to remote."
+    echo "Error: Could not fetch origin/main." >&2
+    exit 1
+  fi
+
+  # Check for not pushed changes
+  if [ -n "$(git cherry -v origin/main)" ]
+  then
+    echo "Error: There are changes not pushed to remote." >&2
     exit 1
   else
     echo "Confirmed: No changes need to be pushed to remote"
+  fi
+
+  # Check for changes on the remote that aren't here yet. Releasing from a main
+  # that is behind tags a commit without them, and the push of the version bump fails.
+  if [ "$(git rev-list --count HEAD..origin/main)" -gt 0 ]
+  then
+    echo "Error: Local main is behind origin/main. Run git pull first." >&2
+    exit 1
+  else
+    echo "Confirmed: Local main is up to date with origin/main"
   fi
 }
 
@@ -112,9 +128,22 @@ git diff
 if confirmContinue
 then
   git commit -a -m "Upgrade version from ${CURRENT_VERSION} to ${NEW_VERSION}"
-  git push
+
+  # The tag starts the release build, so only tag once the version bump is on origin/main.
+  if ! git push
+  then
+    echo "Error: Pushing the version bump failed, so no tag was created." >&2
+    echo "Fix the push (e.g. git pull --rebase && git push), then tag with:" >&2
+    echo "  git tag -a ${NEW_VERSION} -m ${NEW_VERSION} && git push origin ${NEW_VERSION}" >&2
+    exit 1
+  fi
+
   git tag -a "${NEW_VERSION}" -m "${NEW_VERSION}"
-  git push origin ${NEW_VERSION}
+  if ! git push origin "${NEW_VERSION}"
+  then
+    echo "Error: Pushing tag ${NEW_VERSION} failed. Retry with: git push origin ${NEW_VERSION}" >&2
+    exit 1
+  fi
   echo "Done!"
 else
   echo "Reverting version changes.."

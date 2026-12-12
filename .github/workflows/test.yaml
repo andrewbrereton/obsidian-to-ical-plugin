@@ -33,3 +33,6 @@ jobs:
 
       - name: Run Jest test suite
         run: bun run test
+
+      - name: Run Jest test suite in other timezones
+        run: bun run test:timezones

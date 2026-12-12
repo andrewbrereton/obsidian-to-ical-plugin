@@ -16,6 +16,7 @@ import ObsidianIcalPlugin from './ObsidianIcalPlugin';
 import { settings } from './SettingsManager';
 import {apiClient} from './ApiClient';
 import { CalendarInfoFetcher } from './CalendarInfoFetcher';
+import { getDeviceTimezone } from './Timezone';
 
 export class SettingTab extends PluginSettingTab {
   plugin: ObsidianIcalPlugin;
@@ -102,7 +103,7 @@ export class SettingTab extends PluginSettingTab {
     try {
       const client = apiClient(this.app.vault.getName(), secretKey);
       const response = await client.isActive(true); // Force fresh validation
-      
+
       if (response.isSubscriptionActive()) {
         // Valid - update UI and configure refresh
         this.updateMemberStatusFromCache();
@@ -160,6 +161,23 @@ export class SettingTab extends PluginSettingTab {
         fragment.append(' in your vault that contain a date and generates a calendar in iCalendar format. Your calendar can be saved and imported into your preferred calendar application.');
       })
     });
+
+    new Setting(containerEl)
+      .setName('Save now')
+      .setDesc('Saves the calendar right now.')
+      .addButton((button: ButtonComponent) =>
+        button
+          .setButtonText('Save now')
+          .setCta()
+          .onClick(async () => {
+            button.setDisabled(true).setButtonText('Saving\u2026');
+            try {
+              await this.plugin.saveNow();
+            } finally {
+              button.setDisabled(false).setButtonText('Save now');
+            }
+          })
+      );
 
     new Setting(containerEl).setName('Quick start & essentials').setHeading();
 
@@ -238,10 +256,10 @@ export class SettingTab extends PluginSettingTab {
           .setPlaceholder(DEFAULT_SETTINGS.secretKey)
           .onChange(async (secretKey) => {
             settings.secretKey = secretKey;
-            
+
             // Clear member status when key changes
             this.clearMemberStatus();
-            
+
             // Only validate if exactly 32 characters
             if (secretKey.length === 32) {
               await this.validateSecretKey(secretKey);
@@ -476,6 +494,28 @@ export class SettingTab extends PluginSettingTab {
           .onChange(async (value) => {
             settings.howToProcessMultipleDates = value;
             this.display();
+          })
+      );
+
+    new Setting(containerEl)
+      .setName('Enable all-day events')
+      .setDesc('Export tasks without a time as all-day events. Turn this off to export them as events starting at midnight, as older versions did.')
+      .addToggle((toggle: ToggleComponent) =>
+        toggle
+          .setValue(settings.isAllDayFormattingEnabled)
+          .onChange((value) => {
+            settings.isAllDayFormattingEnabled = value;
+          })
+      );
+
+    new Setting(containerEl)
+      .setName('Include timezone')
+      .setDesc(`Tell calendar apps that task times are in your timezone (${getDeviceTimezone() ?? 'unknown'}). Without this, Google Calendar shows timed tasks as if they were in UTC.`)
+      .addToggle((toggle: ToggleComponent) =>
+        toggle
+          .setValue(settings.isIncludeTimezone)
+          .onChange((value) => {
+            settings.isIncludeTimezone = value;
           })
       );
 
@@ -727,7 +767,7 @@ export class SettingTab extends PluginSettingTab {
 
       new Setting(containerEl)
         .setName('Your calendar URL')
-       
+
         .setDesc(createFragment((fragment) => {
           fragment.createEl('a', { text: url, href: url, cls: 'search-result'});
         }))
@@ -798,7 +838,7 @@ export class SettingTab extends PluginSettingTab {
 
       new Setting(containerEl)
         .setName('Your calendar path')
-       
+
         .setDesc(createFragment((fragment) => {
           fragment.createEl('a', { text: savePath, href: `file:///${savePath}`, cls: 'search-result'});
         }))

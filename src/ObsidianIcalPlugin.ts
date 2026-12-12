@@ -44,6 +44,12 @@ export default class ObsidianIcalPlugin extends Plugin {
     // Status bar item (no-op on mobile, where addStatusBarItem returns an element that doesn't render)
     this.statusBar = new StatusBar(this.addStatusBarItem());
 
+    this.addCommand({
+      id: 'save-now',
+      name: 'Save now',
+      callback: () => this.saveNow(),
+    });
+
     // // This adds a simple command that can be triggered anywhere
     // this.addCommand({
     //   id: "open-sample-modal-simple",
@@ -96,6 +102,19 @@ export default class ObsidianIcalPlugin extends Plugin {
     // It is as though the vault is not ready because it always finds 0 Markdown files
     // Therefore, Main.start() is called during onLayoutReady to give Obsidian some time to be ready
     this.app.workspace.onLayoutReady(this.onLayoutReady.bind(this));
+  }
+
+  // Shared by the "Save now" command and the settings button.
+  async saveNow(): Promise<void> {
+    if (!this.main) {
+      new Notice('iCal: still starting up, try again in a moment');
+      return;
+    }
+    new Notice('iCal: saving\u2026');
+    const failed = await this.main.start();
+    new Notice(failed.length === 0
+      ? 'iCal: calendar saved'
+      : `iCal: could not save (${failed.join(', ')} failed). Hover the status bar or turn on debug logging for details.`);
   }
 
   // Once the Obsidian layout is ready, kick off a scan and configure periodic save

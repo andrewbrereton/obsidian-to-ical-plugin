@@ -49,6 +49,8 @@ export interface Settings {
   isIncludeLinkInDescription: boolean;
   isIncludeLocation: boolean;
   secretKey: string;
+  isAllDayFormattingEnabled: boolean;
+  isIncludeTimezone: boolean;
   isAlarmsEnabled: boolean;
   timedEventAlarmOffsetMinutes: number;
   allDayAlarmOffsetHours: number;
@@ -86,6 +88,8 @@ export const DEFAULT_SETTINGS: Settings = {
   isIncludeLinkInDescription: false,
   isIncludeLocation: true,
   secretKey: '',
+  isAllDayFormattingEnabled: true,
+  isIncludeTimezone: true,
   isAlarmsEnabled: false,
   timedEventAlarmOffsetMinutes: 0,
   allDayAlarmOffsetHours: 9,

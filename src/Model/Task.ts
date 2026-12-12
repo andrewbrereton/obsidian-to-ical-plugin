@@ -152,7 +152,7 @@ export function createTaskFromLine(line: string, fileUri: string, dateOverride: 
     }
   }
 
-  const summary = getSummaryFromMarkdown(taskMatch?.groups?.summary ?? '', settings.howToParseInternalLinks);
+  const summary = getSummaryFromMarkdown(taskMatch?.groups?.summary ?? '', settings.howToParseInternalLinks, dateOverride !== null);
 
   return new Task(taskStatus, taskDates, summary, fileUri);
 }

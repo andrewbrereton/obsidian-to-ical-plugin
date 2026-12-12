@@ -1,8 +1,10 @@
+import { moment } from 'obsidian';
 import { Task } from './Model/Task';
 import { TaskDateName } from './Model/TaskDate';
 import { TaskStatus } from './Model/TaskStatus';
 import { settings } from './SettingsManager';
 import { escapeICalText } from './iCalText';
+import { getDeviceTimezone } from './Timezone';
 
 export class IcalService {
   getCalendar(tasks: Task[]): string {
@@ -16,8 +18,9 @@ export class IcalService {
     const calendar = '' +
       'BEGIN:VCALENDAR\r\n' +
       'VERSION:2.0\r\n' +
-      'PRODID:-//Andrew Brereton//obsidian-ical-plugin v2.5.1//EN\r\n' +
+      'PRODID:-//Andrew Brereton//obsidian-ical-plugin v2.6.3//EN\r\n' +
       'X-WR-CALNAME:Obsidian Calendar\r\n' +
+      this.getTimezoneHeader() +
       'NAME:Obsidian Calendar\r\n' +
       'CALSCALE:GREGORIAN\r\n' +
       events +
@@ -26,6 +29,18 @@ export class IcalService {
       ;
 
     return calendar;
+  }
+
+  // Timed events are written without a timezone ("floating" times), which
+  // Apple Calendar and Outlook show in the viewer's local time but Google
+  // Calendar reads as UTC (#219). X-WR-TIMEZONE tells Google which zone they
+  // are in; clients that already use local time are unaffected.
+  private getTimezoneHeader(): string {
+    if (!settings.isIncludeTimezone) {
+      return '';
+    }
+    const timeZone = getDeviceTimezone();
+    return timeZone === null ? '' : 'X-WR-TIMEZONE:' + timeZone + '\r\n';
   }
 
   private getEvents(tasks: Task[]): string {
@@ -66,11 +81,11 @@ export class IcalService {
             event += 'DTSTART:' + task.getDate(TaskDateName.TimeStart, 'YYYYMMDD[T]HHmmss') + '\r\n';
             event += 'DTEND:' + task.getDate(TaskDateName.TimeEnd, 'YYYYMMDD[T]HHmmss') + '\r\n';
           } else if (task.hasA(TaskDateName.Start)) {
-            event += 'DTSTART:' + task.getDate(TaskDateName.Start, 'YYYYMMDD') + '\r\n';
+            event += this.getDateOnlyLines(task.getDate(TaskDateName.Start, 'YYYYMMDD'));
           } else if (task.hasA(TaskDateName.Due)) {
-            event += 'DTSTART:' + task.getDate(TaskDateName.Due, 'YYYYMMDD') + '\r\n';
+            event += this.getDateOnlyLines(task.getDate(TaskDateName.Due, 'YYYYMMDD'));
           } else {
-            event += 'DTSTART:' + task.getDate(null, 'YYYYMMDD') + '\r\n';
+            event += this.getDateOnlyLines(task.getDate(null, 'YYYYMMDD'));
           }
 
           break;
@@ -126,18 +141,28 @@ export class IcalService {
             event += 'DTSTART:' + task.getDate(TaskDateName.TimeStart, 'YYYYMMDD[T]HHmmss') + '\r\n';
             event += 'DTEND:' + task.getDate(TaskDateName.TimeEnd, 'YYYYMMDD[T]HHmmss') + '\r\n';
           } else if (task.hasA(TaskDateName.Start) && task.hasA(TaskDateName.Due)) {
-            event += '' +
-              'DTSTART:' + task.getDate(TaskDateName.Start, 'YYYYMMDDTHHmmss') + '\r\n' +
-              'DTEND:' + task.getDate(TaskDateName.Due, 'YYYYMMDDTHHmmss') + '\r\n';
+            const startDate = task.getDate(TaskDateName.Start, 'YYYYMMDD');
+            const dueDate = task.getDate(TaskDateName.Due, 'YYYYMMDD');
+            if (dueDate < startDate) {
+              // A start after the due date would give an event that ends before
+              // it begins, which calendar clients reject. Fall back to the due date.
+              event += this.getDateOnlyLines(dueDate);
+            } else if (settings.isAllDayFormattingEnabled) {
+              event += this.getAllDayLines(startDate, dueDate);
+            } else {
+              event += '' +
+                'DTSTART:' + task.getDate(TaskDateName.Start, 'YYYYMMDDTHHmmss') + '\r\n' +
+                'DTEND:' + task.getDate(TaskDateName.Due, 'YYYYMMDDTHHmmss') + '\r\n';
+            }
           } else if (task.hasA(TaskDateName.Due)) {
             event += '' +
-              'DTSTART:' + task.getDate(TaskDateName.Due, 'YYYYMMDD') + '\r\n';
+              this.getDateOnlyLines(task.getDate(TaskDateName.Due, 'YYYYMMDD'));
           } else if (task.hasA(TaskDateName.Start)) {
             event += '' +
-              'DTSTART:' + task.getDate(TaskDateName.Start, 'YYYYMMDD') + '\r\n';
+              this.getDateOnlyLines(task.getDate(TaskDateName.Start, 'YYYYMMDD'));
           } else {
             event += '' +
-              'DTSTART:' + task.getDate(null, 'YYYYMMDD') + '\r\n';
+              this.getDateOnlyLines(task.getDate(null, 'YYYYMMDD'));
           }
 
           break;
@@ -145,7 +170,7 @@ export class IcalService {
     } else {
       // Date has been given to this function which means we are being called recursively due to CreateMultipleEvents
       event += '' +
-        'DTSTART:' + date + '\r\n';
+        this.getDateOnlyLines(date);
     }
 
     // task.getLocation() is already percent-encoded at construction time in
@@ -181,6 +206,19 @@ export class IcalService {
       'END:VEVENT\r\n';
 
     return event;
+  }
+
+  // A task date without a time. As an all-day event it gets VALUE=DATE and an
+  // explicit DTEND; otherwise it keeps the legacy bare DTSTART.
+  private getDateOnlyLines(date: string): string {
+    return settings.isAllDayFormattingEnabled ? this.getAllDayLines(date) : 'DTSTART:' + date + '\r\n';
+  }
+
+  // All-day DTEND is exclusive (RFC 5545 3.6.1), so it is the day after the
+  // last day of the event. Dates are YYYYMMDD and parsed as local dates.
+  private getAllDayLines(firstDay: string, lastDay: string = firstDay): string {
+    const end = moment(lastDay, 'YYYYMMDD').add(1, 'day').format('YYYYMMDD');
+    return 'DTSTART;VALUE=DATE:' + firstDay + '\r\n' + 'DTEND;VALUE=DATE:' + end + '\r\n';
   }
 
   private getToDos(tasks: Task[]): string {
