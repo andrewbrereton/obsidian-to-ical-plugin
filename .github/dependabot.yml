@@ -6,6 +6,11 @@ updates:
       interval: "weekly"
     assignees:
       - "andrewbrereton"
+    ignore:
+      # TypeScript 7 has no JavaScript compiler API, which ts-jest and
+      # typescript-eslint need. Remove this once both support TypeScript 7.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
