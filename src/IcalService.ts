@@ -181,22 +181,21 @@ export class IcalService {
     // value after ':' IS iCal TEXT and gets the comma/semicolon escape.
     const location = task.getLocation();
 
-    // Reminders are opt-in. Timed tasks get a relative trigger (offset in
-    // minutes from the event's own time); dateless tasks get a trigger
-    // relative to midnight instead, since there's no time to count from.
+    // Reminders are opt-in and left off done and cancelled tasks. The trigger is
+    // relative to the event's start: for a timed event, minutes before it; for
+    // an event without a time, which starts at midnight, hours after midnight.
     // getSummary() is already escaped iCal TEXT, as on the SUMMARY line.
     let alarm = '';
-    const hasRealTime = task.hasA(TaskDateName.TimeStart) && task.hasA(TaskDateName.TimeEnd);
     if (settings.isAlarmsEnabled && task.status !== TaskStatus.Done && task.status !== TaskStatus.Cancelled) {
-      if (hasRealTime) {
+      let trigger: string;
+      if (task.hasA(TaskDateName.TimeStart) && task.hasA(TaskDateName.TimeEnd)) {
         const offsetMin = settings.timedEventAlarmOffsetMinutes || 0;
-        const trigger = offsetMin > 0 ? '-PT' + offsetMin + 'M' : 'PT' + Math.abs(offsetMin) + 'M';
-        alarm = 'BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:' + task.getSummary() + '\r\nTRIGGER:' + trigger + '\r\nEND:VALARM\r\n';
+        trigger = offsetMin > 0 ? '-PT' + offsetMin + 'M' : 'PT' + Math.abs(offsetMin) + 'M';
       } else {
         const offsetHrs = settings.allDayAlarmOffsetHours ?? 9;
-        const trigger = offsetHrs >= 0 ? 'PT' + offsetHrs + 'H' : '-PT' + Math.abs(offsetHrs) + 'H';
-        alarm = 'BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:' + task.getSummary() + '\r\nTRIGGER:' + trigger + '\r\nEND:VALARM\r\n';
+        trigger = offsetHrs >= 0 ? 'PT' + offsetHrs + 'H' : '-PT' + Math.abs(offsetHrs) + 'H';
       }
+      alarm = 'BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:' + task.getSummary() + '\r\nTRIGGER:' + trigger + '\r\nEND:VALARM\r\n';
     }
 
     event += '' +
