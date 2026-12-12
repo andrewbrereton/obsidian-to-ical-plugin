@@ -2,6 +2,7 @@ import { ListItemCache, TFile, Vault } from 'obsidian';
 import { Task, createTaskFromLine } from './Model/Task';
 import { settings } from './SettingsManager';
 import { Headings } from './Model/Headings';
+import { matchNotAfter } from './RegExpNotAfter';
 
 export class TaskFinder {
   private vault: Vault;
@@ -84,9 +85,9 @@ export class TaskFinder {
     // This regular expression is insane
     // It matches on various time formats (HH:MM, HH:MM:SS, HHam/pm, etc)
     // It also does not match the day portion of dates in the yyyy-mm-dd format
-    const timeRegExp = /\b((?<!\d{4}-\d{2}-)\d{1,2}:(\d{2})(?::\d{2})?\s*(?:[ap][m])?|(?<!\d{4}-\d{2}-)\d{1,2}\s*[ap][m])\b/gi;
+    const timeRegExp = /\b(\d{1,2}:(\d{2})(?::\d{2})?\s*(?:[ap][m])?|\d{1,2}\s*[ap][m])\b/i;
 
-    return timeRegExp.test(line);
+    return matchNotAfter(line, timeRegExp, /\d{4}-\d{2}-$/) !== null;
   }
 
   // Does this line contain any of the tags provided?
