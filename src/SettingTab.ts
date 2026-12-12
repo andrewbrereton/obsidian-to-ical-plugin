@@ -171,11 +171,7 @@ export class SettingTab extends PluginSettingTab {
           .onClick(async () => {
             button.setDisabled(true).setButtonText('Saving\u2026');
             try {
-              await this.plugin.main.start();
-              new Notice('iCal: save complete');
-            } catch (error) {
-              new Notice('iCal: save failed \u2014 see console for details');
-              console.error('iCal save failed:', error);
+              await this.plugin.saveNow();
             } finally {
               button.setDisabled(false).setButtonText('Save now');
             }
