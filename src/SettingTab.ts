@@ -481,13 +481,12 @@ export class SettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName('Enable all-day events')
-      .setDesc('Export tasks without a time as all-day events instead of starting at midnight.')
+      .setDesc('Export tasks without a time as all-day events. Turn this off to export them as events starting at midnight, as older versions did.')
       .addToggle((toggle: ToggleComponent) =>
         toggle
           .setValue(settings.isAllDayFormattingEnabled)
-          .onChange(async (value) => {
+          .onChange((value) => {
             settings.isAllDayFormattingEnabled = value;
-            this.display();
           })
       );
 

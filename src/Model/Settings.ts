@@ -84,5 +84,5 @@ export const DEFAULT_SETTINGS: Settings = {
   isIncludeLinkInDescription: false,
   isIncludeLocation: true,
   secretKey: '',
-  isAllDayFormattingEnabled: false,
+  isAllDayFormattingEnabled: true,
 };
