@@ -1,4 +1,5 @@
 import { hasTimeAfterDate, removeTimesAfterDates } from './TaskDate';
+import { replaceNotAfter } from '../RegExpNotAfter';
 
 export function getSummaryFromMarkdown(markdown: string, howToParseInternalLinks: string, isDayPlannerTask = false): string {
   // A time written directly after a date is the task's time (see TaskDate), so remove
@@ -134,8 +135,9 @@ function removeTimeRanges(markdown: string): string {
     return markdown;
   }
 
-  const regExp = /\s*\b(?<!\d{4}-(?:\d{2}-)?)(?:\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m)(?:\s*-\s*(?:\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m))?\b\s*/gi;
-  return markdown.replace(regExp, ' ');
+  const regExp = /\s*\b(?:\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m)(?:\s*-\s*(?:\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m))?\b\s*/gi;
+  // Leaves alone digits inside dates like "2026-04-20".
+  return replaceNotAfter(markdown, regExp, /\d{4}-(?:\d{2}-)?$/, () => ' ');
 }
 
 function trimWhitespace(markdown: string): string {
