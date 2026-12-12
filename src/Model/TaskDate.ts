@@ -97,6 +97,23 @@ const dayPlannerTimeRegExp = /\b(\d{1,2}(?::\d{2})?(?::\d{2})?\s*[ap]m|\d{1,2}(?
 // match. The lookbehind blocks digits inside dates like "2026-04-20".
 const inlineTimeRegExp = /\b(?<!\d{4}-(?:\d{2}-)?)(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m)(?:\s*-\s*(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m))?\b/i;
 
+// A time (or time range) written directly after a date, e.g. "📅 2026-12-16 10:00 - 11:00"
+// or "[due:: 2026-12-16] 10:00". This is the task's own time, so it wins over any
+// time mentioned elsewhere in the text, such as "Prep for the 2pm review" (#247).
+// Dates that record when something happened to the task (created ➕, done ✅,
+// cancelled ❌) don't count: a time after one of those isn't when the task is.
+// Group 1 is the date (and closing bracket), group 2 the start, group 3 the end.
+const timeAfterDateRegExp = /(?<!(?:➕|✅|❌)\s?|\[(?:created|completion|cancelled)::\s?)(\d{4}-\d{2}-\d{1,2}\]?)\s+(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m)(?:\s*-\s*(\d{1,2}:\d{2}(?::\d{2})?(?:\s*[ap]m)?|\d{1,2}\s*[ap]m))?\b/i;
+
+export function hasTimeAfterDate(markdown: string): boolean {
+  return timeAfterDateRegExp.test(markdown);
+}
+
+// Removes every time written directly after a date, keeping the date itself.
+export function removeTimesAfterDates(markdown: string): string {
+  return markdown.replace(new RegExp(timeAfterDateRegExp.source, 'gi'), '$1');
+}
+
 export function getTaskDatesFromMarkdown(markdown: string, dateOverride: Date|null): TaskDate[] {
   // Convert Dataview Format to Emoji Format
   markdown = convertDataviewToEmoji(markdown);
@@ -128,7 +145,10 @@ export function getTaskDatesFromMarkdown(markdown: string, dateOverride: Date|nu
     });
 
   if (taskDates.length > 0) {
-    taskDates.push(...extractTimeRange(markdown, taskDates[0].date, inlineTimeRegExp));
+    const timeAfterDate = markdown.match(timeAfterDateRegExp);
+    taskDates.push(...(timeAfterDate
+      ? createTimeRange(taskDates[0].date, timeAfterDate[2], timeAfterDate[3])
+      : extractTimeRange(markdown, taskDates[0].date, inlineTimeRegExp)));
   }
 
   return taskDates;
@@ -141,9 +161,13 @@ function extractTimeRange(markdown: string, baseDate: Date, regExp: RegExp): Tas
     return [];
   }
 
-  const timeStart = createTimeDate(baseDate, match[1]);
-  const timeEnd = match[2] !== undefined
-    ? createTimeDate(baseDate, match[2])
+  return createTimeRange(baseDate, match[1], match[2]);
+}
+
+function createTimeRange(baseDate: Date, start: string, end: string | undefined): TaskDate[] {
+  const timeStart = createTimeDate(baseDate, start);
+  const timeEnd = end !== undefined
+    ? createTimeDate(baseDate, end)
     : addMinutes(timeStart, DEFAULT_EVENT_DURATION_MINUTES);
 
   return [
