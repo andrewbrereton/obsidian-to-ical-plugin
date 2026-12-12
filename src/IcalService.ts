@@ -4,6 +4,7 @@ import { TaskDateName } from './Model/TaskDate';
 import { TaskStatus } from './Model/TaskStatus';
 import { settings } from './SettingsManager';
 import { escapeICalText } from './iCalText';
+import { getDeviceTimezone } from './Timezone';
 
 export class IcalService {
   getCalendar(tasks: Task[]): string {
@@ -19,6 +20,7 @@ export class IcalService {
       'VERSION:2.0\r\n' +
       'PRODID:-//Andrew Brereton//obsidian-ical-plugin v2.5.1//EN\r\n' +
       'X-WR-CALNAME:Obsidian Calendar\r\n' +
+      this.getTimezoneHeader() +
       'NAME:Obsidian Calendar\r\n' +
       'CALSCALE:GREGORIAN\r\n' +
       events +
@@ -27,6 +29,18 @@ export class IcalService {
       ;
 
     return calendar;
+  }
+
+  // Timed events are written without a timezone ("floating" times), which
+  // Apple Calendar and Outlook show in the viewer's local time but Google
+  // Calendar reads as UTC (#219). X-WR-TIMEZONE tells Google which zone they
+  // are in; clients that already use local time are unaffected.
+  private getTimezoneHeader(): string {
+    if (!settings.isIncludeTimezone) {
+      return '';
+    }
+    const timeZone = getDeviceTimezone();
+    return timeZone === null ? '' : 'X-WR-TIMEZONE:' + timeZone + '\r\n';
   }
 
   private getEvents(tasks: Task[]): string {

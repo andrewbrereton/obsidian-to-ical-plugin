@@ -344,6 +344,15 @@ class SettingsManager {
     this.settings.isAllDayFormattingEnabled = isAllDayFormattingEnabled;
     void this.saveSettings();
   }
+
+  public get isIncludeTimezone(): boolean {
+    return this.settings.isIncludeTimezone;
+  }
+
+  public set isIncludeTimezone(isIncludeTimezone: boolean) {
+    this.settings.isIncludeTimezone = isIncludeTimezone;
+    void this.saveSettings();
+  }
 }
 
 export let settings: SettingsManager = SettingsManager.settingsManager;
