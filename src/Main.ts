@@ -37,16 +37,41 @@ export class Main {
     return apiClient(this.app.vault.getName(), settings.secretKey);
   }
 
-  async start() {
+  private inFlight: Promise<string[]> | null = null;
+  private queued: Promise<string[]> | null = null;
+
+  // Scan the vault and save the calendar. Resolves with the stages that failed
+  // (empty when everything succeeded); errors are reported, never thrown.
+  // A call made while a save is running queues one more run after it, so the
+  // caller's latest edits are included, and callers in that window share it.
+  start(): Promise<string[]> {
+    if (this.inFlight) {
+      this.queued ??= this.inFlight.then(() => {
+        this.queued = null;
+        return this.start();
+      });
+      return this.queued;
+    }
+
+    this.inFlight = this.run().finally(() => {
+      this.inFlight = null;
+    });
+    return this.inFlight;
+  }
+
+  private async run(): Promise<string[]> {
     try {
-      await this.scanAndSave();
+      return await this.scanAndSave();
     } catch (error) {
       log('Unexpected failure during scan/save', error);
       this.statusBar.scanError(error);
+      return ['Scan'];
     }
   }
 
-  private async scanAndSave() {
+  private async scanAndSave(): Promise<string[]> {
+    const failed: string[] = [];
+
     this.statusBar.scanning();
     let markdownFiles = this.app.vault.getMarkdownFiles();
 
@@ -122,6 +147,7 @@ export class Main {
       } catch (error) {
         log('Failed to save calendar to Gist', error);
         this.statusBar.saveError('Gist', error);
+        failed.push('Gist');
       }
     } else {
       log('Skip saving calendar to Gist');
@@ -136,6 +162,7 @@ export class Main {
       } catch (error) {
         log('Failed to save calendar to file', error);
         this.statusBar.saveError('File', error);
+        failed.push('File');
       }
     } else {
       log('Skip saving calendar to file');
@@ -150,12 +177,14 @@ export class Main {
       } catch (error) {
         log('Failed to save calendar to web', error);
         this.statusBar.saveError('Web', error);
+        failed.push('Web');
       }
     } else {
       log('Skip saving calendar to web');
     }
 
     this.statusBar.synced();
+    return failed;
   }
 
   async saveToGist(calendar: string) {
