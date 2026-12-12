@@ -50,6 +50,7 @@ export interface Settings {
   isIncludeLocation: boolean;
   secretKey: string;
   isAllDayFormattingEnabled: boolean;
+  isIncludeTimezone: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -85,4 +86,5 @@ export const DEFAULT_SETTINGS: Settings = {
   isIncludeLocation: true,
   secretKey: '',
   isAllDayFormattingEnabled: true,
+  isIncludeTimezone: true,
 };

@@ -16,6 +16,7 @@ import ObsidianIcalPlugin from './ObsidianIcalPlugin';
 import { settings } from './SettingsManager';
 import {apiClient} from './ApiClient';
 import { CalendarInfoFetcher } from './CalendarInfoFetcher';
+import { getDeviceTimezone } from './Timezone';
 
 export class SettingTab extends PluginSettingTab {
   plugin: ObsidianIcalPlugin;
@@ -504,6 +505,17 @@ export class SettingTab extends PluginSettingTab {
           .setValue(settings.isAllDayFormattingEnabled)
           .onChange((value) => {
             settings.isAllDayFormattingEnabled = value;
+          })
+      );
+
+    new Setting(containerEl)
+      .setName('Include timezone')
+      .setDesc(`Tell calendar apps that task times are in your timezone (${getDeviceTimezone() ?? 'unknown'}). Without this, Google Calendar shows timed tasks as if they were in UTC.`)
+      .addToggle((toggle: ToggleComponent) =>
+        toggle
+          .setValue(settings.isIncludeTimezone)
+          .onChange((value) => {
+            settings.isIncludeTimezone = value;
           })
       );
 
