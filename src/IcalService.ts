@@ -184,17 +184,18 @@ export class IcalService {
     // Reminders are opt-in. Timed tasks get a relative trigger (offset in
     // minutes from the event's own time); dateless tasks get a trigger
     // relative to midnight instead, since there's no time to count from.
+    // getSummary() is already escaped iCal TEXT, as on the SUMMARY line.
     let alarm = '';
     const hasRealTime = task.hasA(TaskDateName.TimeStart) && task.hasA(TaskDateName.TimeEnd);
     if (settings.isAlarmsEnabled && task.status !== TaskStatus.Done && task.status !== TaskStatus.Cancelled) {
       if (hasRealTime) {
         const offsetMin = settings.timedEventAlarmOffsetMinutes || 0;
         const trigger = offsetMin > 0 ? '-PT' + offsetMin + 'M' : 'PT' + Math.abs(offsetMin) + 'M';
-        alarm = 'BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:' + escapeICalText(task.getSummary()) + '\r\nTRIGGER:' + trigger + '\r\nEND:VALARM\r\n';
+        alarm = 'BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:' + task.getSummary() + '\r\nTRIGGER:' + trigger + '\r\nEND:VALARM\r\n';
       } else {
         const offsetHrs = settings.allDayAlarmOffsetHours ?? 9;
         const trigger = offsetHrs >= 0 ? 'PT' + offsetHrs + 'H' : '-PT' + Math.abs(offsetHrs) + 'H';
-        alarm = 'BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:' + escapeICalText(task.getSummary()) + '\r\nTRIGGER:' + trigger + '\r\nEND:VALARM\r\n';
+        alarm = 'BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:' + task.getSummary() + '\r\nTRIGGER:' + trigger + '\r\nEND:VALARM\r\n';
       }
     }
 

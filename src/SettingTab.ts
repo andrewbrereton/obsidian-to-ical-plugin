@@ -589,7 +589,7 @@ export class SettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName('Enable reminders')
-      .setDesc('Add a reminder to each exported event.')
+      .setDesc('Add a reminder to each exported event. Thunderbird and Android calendars synced with ICSx5 show these reminders; Apple Calendar and Google Calendar ignore reminders in subscribed calendars.')
       .addToggle((toggle: ToggleComponent) =>
         toggle
           .setValue(settings.isAlarmsEnabled)
