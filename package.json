@@ -29,6 +29,7 @@
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage",
     "test:ci": "jest --coverage --watchAll=false",
+    "test:timezones": "bash bin/test-timezones.sh",
     "lint": "eslint src/",
     "build": "tsc -noEmit -skipLibCheck && bun esbuild.config.mjs production",
     "version": "bun version-bump.mjs && git add manifest.json versions.json"

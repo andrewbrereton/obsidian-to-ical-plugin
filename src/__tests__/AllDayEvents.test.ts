@@ -49,18 +49,10 @@ describe('all-day events', () => {
     expect(DEFAULT_SETTINGS.isAllDayFormattingEnabled).toBe(true);
   });
 
-  // UTC-11 to UTC+14, plus zones with DST on either side of the equator and a
-  // half-hour DST shift. All-day output must not depend on the local zone.
-  describe.each([
-    'UTC',
-    'Pacific/Pago_Pago',
-    'America/Los_Angeles',
-    'Australia/Lord_Howe',
-    'Pacific/Kiritimati',
-  ])('in %s', (tz) => {
-    const originalTz = process.env.TZ;
-    beforeAll(() => { process.env.TZ = tz; });
-    afterAll(() => { process.env.TZ = originalTz; });
+  // All-day output must not depend on the local timezone. Jest cannot change
+  // the zone inside a test, so bin/test-timezones.sh runs this suite in zones
+  // from UTC-11 to UTC+14, including DST on both sides of the equator.
+  describe('dates', () => {
 
     it('emits a one-day event with an exclusive DTEND for a due date', () => {
       expect(dateLines('- [ ] Watch lecture 📅 2026-10-30')).toEqual([
