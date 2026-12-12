@@ -51,6 +51,9 @@ export interface Settings {
   secretKey: string;
   isAllDayFormattingEnabled: boolean;
   isIncludeTimezone: boolean;
+  isAlarmsEnabled: boolean;
+  timedEventAlarmOffsetMinutes: number;
+  allDayAlarmOffsetHours: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -87,4 +90,7 @@ export const DEFAULT_SETTINGS: Settings = {
   secretKey: '',
   isAllDayFormattingEnabled: true,
   isIncludeTimezone: true,
+  isAlarmsEnabled: false,
+  timedEventAlarmOffsetMinutes: 0,
+  allDayAlarmOffsetHours: 9,
 };
