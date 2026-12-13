@@ -1,9 +1,9 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`UID snapshot (UTC only) PreferDueDate 1`] = `
-"- [ ] [[Wiki link|alias]] and [md](https://example.com) 📅 2026-12-25 => UID:a6b8dbdc478695e8@obsidian-ical-plugin UID:50947aba786a6566@obsidian-ical-plugin
-- [ ] #task Tagged task 📅 2026-12-23 => UID:f13f665ede163a7a@obsidian-ical-plugin UID:9c507c84d51f1ad0@obsidian-ical-plugin
-- [ ] 00:00 - 01:00 ⏳ 2026-05-22 TEST => UID:c4eab9fa87848736@obsidian-ical-plugin UID:4849a2f04a15f80c@obsidian-ical-plugin
+exports[`UID snapshot PreferDueDate 1`] = `
+"- [ ] [[Wiki link|alias]] and [md](https://example.com) 📅 2026-12-25 => UID:cd2a685b00f0eb37@obsidian-ical-plugin UID:a0d48a178bb91e6b@obsidian-ical-plugin
+- [ ] #task Tagged task 📅 2026-12-23 => UID:7ffbf0d3f71723e7@obsidian-ical-plugin UID:1c2235bf4bbf15bb@obsidian-ical-plugin
+- [ ] 00:00 - 01:00 ⏳ 2026-05-22 TEST => UID:a57f6f8e4c4f9132@obsidian-ical-plugin UID:d723b0d48ec74598@obsidian-ical-plugin
 - [ ] 00:00 - 01:00 TEST => UID:602854e80e327b2c@obsidian-ical-plugin
 - [ ] 09:00 - 17:30 Work session => UID:4de48f8456eabe10@obsidian-ical-plugin
 - [ ] 10am breakfast => UID:94d3fe30f56661d4@obsidian-ical-plugin
@@ -18,7 +18,7 @@ exports[`UID snapshot (UTC only) PreferDueDate 1`] = `
 - [ ] 17:11-17:12 id=145, start time and end time, (hour)(:)(minute) format => UID:b71fb6e0ac2de7ac@obsidian-ical-plugin
 - [ ] 17:12:00-17:13:00 id=146, start time and end time, (hour)(:)(minute)(:)(second) format => UID:fd31b46920b34cc5@obsidian-ical-plugin
 - [ ] 23:10 - 23:40 Work on report => UID:f96e6e048d7574a0@obsidian-ical-plugin
-- [ ] 23:30 - 00:30 Over midnight 📅 2026-12-20 => UID:6a9e99927fdfc91e@obsidian-ical-plugin UID:b10ea058dab30e04@obsidian-ical-plugin
+- [ ] 23:30 - 00:30 Over midnight 📅 2026-12-20 => UID:1a46138bd9f19b7f@obsidian-ical-plugin UID:9e1960a7061a6b43@obsidian-ical-plugin
 - [ ] 5 pm - 6 pm id=142, start time and end time, (hour)(space)(am|pm) format => UID:5c9a0b92f86fdf96@obsidian-ical-plugin
 - [ ] 5 pm id=134, start time only, (hour)(space)(am|pm) format => UID:aa71611630b0f96a@obsidian-ical-plugin
 - [ ] 5 pm-6 pm id=150, start time and end time, (hour)(space)(am|pm) format => UID:756b68d74402fdf3@obsidian-ical-plugin
@@ -39,39 +39,39 @@ exports[`UID snapshot (UTC only) PreferDueDate 1`] = `
 - [ ] 5pm id=131, start time only, (hour)(am|pm) format => UID:833e070c776adb38@obsidian-ical-plugin
 - [ ] 5pm-6pm id=147, start time and end time, (hour)(am|pm) format => UID:29fdf52cb678bd30@obsidian-ical-plugin
 - [ ] 9am - 5pm Long day => UID:40716adc51d5a378@obsidian-ical-plugin
-- [ ] A very long task title that goes on and on well beyond seventy five octets so that line folding matters 📅 2026-12-27 => UID:5431ea22c63a1bc6@obsidian-ical-plugin UID:e1f8adc820153d7c@obsidian-ical-plugin
-- [ ] AU 🛫 2026-10-03 📅 2026-10-04 => UID:28e47d7873189554@obsidian-ical-plugin UID:54d5e98618586832@obsidian-ical-plugin
-- [ ] AU DST range 🛫 2026-10-03 📅 2026-10-05 => UID:369b366d70d92d29@obsidian-ical-plugin UID:0b958d29da8393ed@obsidian-ical-plugin
-- [ ] Backwards 🛫 2026-12-10 📅 2026-12-05 => UID:375a58fec91600c2@obsidian-ical-plugin UID:00f73f640acb7388@obsidian-ical-plugin
-- [ ] Backwards range 🛫 2026-12-10 📅 2026-12-05 => UID:732366b9671c8915@obsidian-ical-plugin UID:6b2967759d9f6c49@obsidian-ical-plugin
-- [ ] Bad date 📅 2026-02-30 => UID:0a4effc71e5e43fb@obsidian-ical-plugin UID:fd75c823b9c55a4f@obsidian-ical-plugin
-- [ ] Bad month 📅 2026-13-01 => UID:016d0ae46d713b40@obsidian-ical-plugin UID:73b420f2cea0864e@obsidian-ical-plugin
-- [ ] Bare date 2026-12-28 in text => UID:78f50988b7f6510c@obsidian-ical-plugin UID:ed5abbf6f125577a@obsidian-ical-plugin
-- [ ] Buy 3 apples 📅 2026-04-20 => UID:762ed3c6b193ec5a@obsidian-ical-plugin UID:2e9a447c64bb6df0@obsidian-ical-plugin
-- [ ] Buy milk 📅 2024-05-01 => UID:a98fe6c0fb2998a4@obsidian-ical-plugin UID:7bebc6fe5951c6e2@obsidian-ical-plugin
-- [ ] Call client 12:30-13:00 📅 2025-07-29 => UID:edb0f9e810d9dac4@obsidian-ical-plugin UID:980592168ed93c42@obsidian-ical-plugin
-- [ ] Commas, semicolons; and \\backslash 📅 2026-12-24 => UID:835881a88b00c1f4@obsidian-ical-plugin UID:1276dad6e8eb6592@obsidian-ical-plugin
-- [ ] Created and due ➕ 2026-12-01 📅 2026-12-20 => UID:cf611c2413b68c20@obsidian-ical-plugin UID:04900732cd4f7bee@obsidian-ical-plugin
-- [ ] Created only ➕ 2026-12-01 => UID:c8041f9ce447b8c0@obsidian-ical-plugin UID:f820aa7aeda98ece@obsidian-ical-plugin
-- [ ] Dataview due [due:: 2026-12-20] => UID:d157248c92f98500@obsidian-ical-plugin UID:1801ca0a1e3ec10e@obsidian-ical-plugin
-- [ ] Dataview range [start:: 2026-12-18] [due:: 2026-12-20] => UID:53fce2a330bd194f@obsidian-ical-plugin UID:3128e42f89848ef3@obsidian-ical-plugin
-- [ ] Dataview scheduled [scheduled:: 2026-12-19] => UID:23b7a2509adc8894@obsidian-ical-plugin UID:bdff20aee3b60e72@obsidian-ical-plugin
-- [ ] Emoji 🎉 in title 📅 2026-12-26 => UID:2d6fff86ed8f439a@obsidian-ical-plugin UID:9e59293c4854bf30@obsidian-ical-plugin
-- [ ] foo 🛫 2026-05-20 📅 2026-05-22 => UID:2eb159f4efa10038@obsidian-ical-plugin UID:08a595227b213dd6@obsidian-ical-plugin
-- [ ] foo ⏳ 2026-05-22 => UID:209616af5498d103@obsidian-ical-plugin UID:ad502f7bd9c99d47@obsidian-ical-plugin
-- [ ] foo 09:00-10:00 🛫 2026-05-20 📅 2026-05-22 => UID:60523866908c946a@obsidian-ical-plugin UID:781ae9dcca44c4a0@obsidian-ical-plugin
-- [ ] foo 09:45-10:30 ⏳ 2025-06-13 => UID:8659c9e04eefe544@obsidian-ical-plugin UID:4384eedeee80cbc2@obsidian-ical-plugin
-- [ ] foo 17:00-19:00 ⏳ 2026-05-22 => UID:22e70f2425856000@obsidian-ical-plugin UID:bb394832e8a1720e@obsidian-ical-plugin
-- [ ] foo 2026-04-20 17:00-19:00 => UID:6567a3418246de3d@obsidian-ical-plugin UID:25a58b0d8addacc1@obsidian-ical-plugin
-- [ ] foo 9:30 - 10:30 ⏳ 2024-07-31 => UID:6907a7e1a2847525@obsidian-ical-plugin UID:b1d3f8ed4b54a2b9@obsidian-ical-plugin
+- [ ] A very long task title that goes on and on well beyond seventy five octets so that line folding matters 📅 2026-12-27 => UID:eb92950d7a368271@obsidian-ical-plugin UID:8c359989b65ef6e5@obsidian-ical-plugin
+- [ ] AU 🛫 2026-10-03 📅 2026-10-04 => UID:0a19cac1837f983d@obsidian-ical-plugin UID:c404458dc3439ac1@obsidian-ical-plugin
+- [ ] AU DST range 🛫 2026-10-03 📅 2026-10-05 => UID:82e783d6198b6642@obsidian-ical-plugin UID:253b986cb4203408@obsidian-ical-plugin
+- [ ] Backwards 🛫 2026-12-10 📅 2026-12-05 => UID:5e8429b4e23eeac8@obsidian-ical-plugin UID:05a0eae257b97a06@obsidian-ical-plugin
+- [ ] Backwards range 🛫 2026-12-10 📅 2026-12-05 => UID:b0b605f36a3db90f@obsidian-ical-plugin UID:61f57f9fc166d4b3@obsidian-ical-plugin
+- [ ] Bad date 📅 2026-02-30 => UID:e5576516580d5b42@obsidian-ical-plugin UID:32f318ac35c4f308@obsidian-ical-plugin
+- [ ] Bad month 📅 2026-13-01 => UID:a3744c56b67f1132@obsidian-ical-plugin UID:39d22dec73a5c598@obsidian-ical-plugin
+- [ ] Bare date 2026-12-28 in text => UID:8f6ec5855e9c6a59@obsidian-ical-plugin UID:ff833711eb10ef3d@obsidian-ical-plugin
+- [ ] Buy 3 apples 📅 2026-04-20 => UID:47f5b78839f8c784@obsidian-ical-plugin UID:e78d55f65839cc02@obsidian-ical-plugin
+- [ ] Buy milk 📅 2024-05-01 => UID:bae9495b550ee6e7@obsidian-ical-plugin UID:08d72517edb47ebb@obsidian-ical-plugin
+- [ ] Call client 12:30-13:00 📅 2025-07-29 => UID:d463216783cc2a33@obsidian-ical-plugin UID:fc1c7b0314ea5e57@obsidian-ical-plugin
+- [ ] Commas, semicolons; and \\backslash 📅 2026-12-24 => UID:7d8efdfdf55f2e31@obsidian-ical-plugin UID:a9e6fb5902febca5@obsidian-ical-plugin
+- [ ] Created and due ➕ 2026-12-01 📅 2026-12-20 => UID:60bd49ba19e69896@obsidian-ical-plugin UID:fe7dd1b06286982c@obsidian-ical-plugin
+- [ ] Created only ➕ 2026-12-01 => UID:ba84c778903d245c@obsidian-ical-plugin UID:499677863eba95ea@obsidian-ical-plugin
+- [ ] Dataview due [due:: 2026-12-20] => UID:a057c4a2644e12a6@obsidian-ical-plugin UID:b21be948942b959c@obsidian-ical-plugin
+- [ ] Dataview range [start:: 2026-12-18] [due:: 2026-12-20] => UID:210744917ae0d915@obsidian-ical-plugin UID:9af840bdcbba5c49@obsidian-ical-plugin
+- [ ] Dataview scheduled [scheduled:: 2026-12-19] => UID:5d14679cf18effc0@obsidian-ical-plugin UID:e0f7427abbbb03ce@obsidian-ical-plugin
+- [ ] Emoji 🎉 in title 📅 2026-12-26 => UID:ed25508fe08cb1fb@obsidian-ical-plugin UID:58e15a9b29dbe44f@obsidian-ical-plugin
+- [ ] foo 🛫 2026-05-20 📅 2026-05-22 => UID:f58a8306bba89e52@obsidian-ical-plugin UID:011a17bc97db4ef8@obsidian-ical-plugin
+- [ ] foo ⏳ 2026-05-22 => UID:11e3597480b94108@obsidian-ical-plugin UID:97fd17a29d7f1f46@obsidian-ical-plugin
+- [ ] foo 09:00-10:00 🛫 2026-05-20 📅 2026-05-22 => UID:e555f8cdd645be31@obsidian-ical-plugin UID:f501674911186ca5@obsidian-ical-plugin
+- [ ] foo 09:45-10:30 ⏳ 2025-06-13 => UID:da977dd7f2ac45c3@obsidian-ical-plugin UID:9012555379e19107@obsidian-ical-plugin
+- [ ] foo 17:00-19:00 ⏳ 2026-05-22 => UID:a8dd523f1758a2cb@obsidian-ical-plugin UID:0693a0eb52d98c7f@obsidian-ical-plugin
+- [ ] foo 2026-04-20 17:00-19:00 => UID:624cbec9dd7630d5@obsidian-ical-plugin UID:f295cb2588a8b309@obsidian-ical-plugin
+- [ ] foo 9:30 - 10:30 ⏳ 2024-07-31 => UID:d434d207cf56a6ab@obsidian-ical-plugin UID:cdc74663326c661f@obsidian-ical-plugin
 - [ ] id=1, todo, no dates => UID:752906d324154b57@obsidian-ical-plugin
-- [ ] id=101, todo, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ❌ 2024-01-01 => UID:eedc4fd698d0c6b2@obsidian-ical-plugin UID:b38f9c6c365d7618@obsidian-ical-plugin
-- [ ] id=105, todo, [due:: 2024-01-01] => UID:eca71c93a9c73f3f@obsidian-ical-plugin UID:10ca287ff6dfd803@obsidian-ical-plugin
-- [ ] id=109, todo, [due:: 2024-01-01] [created:: 2024-01-01] => UID:b73c89f883853774@obsidian-ical-plugin UID:b0282b06b8835612@obsidian-ical-plugin
-- [ ] id=113, todo, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] => UID:3e0dce5317b5c4df@obsidian-ical-plugin UID:6ec0623f55ffdfe3@obsidian-ical-plugin
-- [ ] id=117, todo, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] => UID:32fc7f28324d09e4@obsidian-ical-plugin UID:62da67567f89dd22@obsidian-ical-plugin
-- [ ] id=121, todo, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [completion:: 2024-01-01] => UID:98825a78cc332004@obsidian-ical-plugin UID:e1099886952d8582@obsidian-ical-plugin
-- [ ] id=125, todo, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [cancelled:: 2024-01-01] => UID:2546cbe46e8c3d40@obsidian-ical-plugin UID:f0905bf21f004c4e@obsidian-ical-plugin
+- [ ] id=101, todo, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ❌ 2024-01-01 => UID:3d02b1679e773433@obsidian-ical-plugin UID:b84eab038fb53c57@obsidian-ical-plugin
+- [ ] id=105, todo, [due:: 2024-01-01] => UID:1e243c1e44907dba@obsidian-ical-plugin UID:4de53f44fc634610@obsidian-ical-plugin
+- [ ] id=109, todo, [due:: 2024-01-01] [created:: 2024-01-01] => UID:b643215813b84d74@obsidian-ical-plugin UID:440177a6e27ed812@obsidian-ical-plugin
+- [ ] id=113, todo, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] => UID:5e87375622486f62@obsidian-ical-plugin UID:78d296ec7b93a068@obsidian-ical-plugin
+- [ ] id=117, todo, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] => UID:b074f938e2ec3b74@obsidian-ical-plugin UID:7259d246aa35e212@obsidian-ical-plugin
+- [ ] id=121, todo, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [completion:: 2024-01-01] => UID:9a11b50f79236d33@obsidian-ical-plugin UID:3745e41b654e4757@obsidian-ical-plugin
+- [ ] id=125, todo, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [cancelled:: 2024-01-01] => UID:f207e1cd46dea889@obsidian-ical-plugin UID:b42cda49bdaa068d@obsidian-ical-plugin
 - [ ] id=13, todo, no dates, [[wikilink link bare|wikilink title]] => UID:ae3dc2fedc31c032@obsidian-ical-plugin
 - [ ] id=153 include because of #include1 => UID:0e5d4c8464cdc010@obsidian-ical-plugin
 - [ ] id=154 include because of #include2 => UID:8d7ececa4f81f9d6@obsidian-ical-plugin
@@ -81,200 +81,200 @@ exports[`UID snapshot (UTC only) PreferDueDate 1`] = `
 - [ ] id=158 exclude because of #exclude1 and #exclude2 => UID:6ed1f147661dfc0b@obsidian-ical-plugin
 - [ ] id=159 exclude based of #exclude1 even though there is also a #include1 => UID:2913918042d4068c@obsidian-ical-plugin
 - [ ] id=17, todo, no dates, [markdown title](markdown link) => UID:140e351dbb4480f1@obsidian-ical-plugin
-- [ ] id=21, todo, bare date, 2024-01-01 => UID:2a8994b4f39fcb18@obsidian-ical-plugin UID:8864d3e2aab72a76@obsidian-ical-plugin
-- [ ] id=25, #tag, todo, bare date, 2024-01-01 => UID:364f0d15e023e7e9@obsidian-ical-plugin UID:1d6fecc10e9291ad@obsidian-ical-plugin
-- [ ] id=29, todo, bare date, [[wikilink link bare]], 2024-01-01 => UID:b02430b4c2650910@obsidian-ical-plugin UID:e30bc7e2f53410fe@obsidian-ical-plugin
-- [ ] id=33, todo, bare date, [[wikilink link bare|wikilink title]], 2024-01-01 => UID:d158ce777c7724fb@obsidian-ical-plugin UID:fcc11cb3c87b5d4f@obsidian-ical-plugin
-- [ ] id=37, todo, bare date, [markdown title](markdown link), 2024-01-01 => UID:8cc4ce1c1ccd3470@obsidian-ical-plugin UID:1041c1fa199b0d9e@obsidian-ical-plugin
-- [ ] id=41, todo, 📅 2024-01-01 => UID:f28b9dc82f49d3d4@obsidian-ical-plugin UID:aa25173603b113b2@obsidian-ical-plugin
-- [ ] id=45, #tag, todo, 📅 2024-01-01 => UID:d82347efcc927433@obsidian-ical-plugin UID:081997bb2efefc57@obsidian-ical-plugin
-- [ ] id=49, todo, 📅 2024-01-01 [[wikilink link bare]] => UID:88ff3cd2d831fa1e@obsidian-ical-plugin UID:b420ce9819c30104@obsidian-ical-plugin
+- [ ] id=21, todo, bare date, 2024-01-01 => UID:69fcb55d868eb6f1@obsidian-ical-plugin UID:617643f91422c465@obsidian-ical-plugin
+- [ ] id=25, #tag, todo, bare date, 2024-01-01 => UID:b1a3e4102bfe1e94@obsidian-ical-plugin UID:ff5e126e876d1072@obsidian-ical-plugin
+- [ ] id=29, todo, bare date, [[wikilink link bare]], 2024-01-01 => UID:1cbeb15d943fbc69@obsidian-ical-plugin UID:083857f94c5d3f2d@obsidian-ical-plugin
+- [ ] id=33, todo, bare date, [[wikilink link bare|wikilink title]], 2024-01-01 => UID:15000fb257fb2a06@obsidian-ical-plugin UID:bb5c0a38b9ac9abc@obsidian-ical-plugin
+- [ ] id=37, todo, bare date, [markdown title](markdown link), 2024-01-01 => UID:d51baf850316a589@obsidian-ical-plugin UID:2624a511ce6bdd8d@obsidian-ical-plugin
+- [ ] id=41, todo, 📅 2024-01-01 => UID:5e5449f181690d6d@obsidian-ical-plugin UID:8b7eccdd0eeaaf51@obsidian-ical-plugin
+- [ ] id=45, #tag, todo, 📅 2024-01-01 => UID:19f89e6af41dee7e@obsidian-ical-plugin UID:e92e05c091529fa4@obsidian-ical-plugin
+- [ ] id=49, todo, 📅 2024-01-01 [[wikilink link bare]] => UID:d4b665435fd53d9f@obsidian-ical-plugin UID:ab359b8f357b3fa3@obsidian-ical-plugin
 - [ ] id=5, #tag, todo, no dates => UID:fa19feb8d1982254@obsidian-ical-plugin
-- [ ] id=53, todo, 📅 2024-01-01 [[wikilink link bare|wikilink title]] => UID:e157d67d937e0911@obsidian-ical-plugin UID:902140d96685a3c5@obsidian-ical-plugin
-- [ ] id=57, todo, 📅 2024-01-01 [markdown title](markdown link) => UID:7f2c9f94e2e9b600@obsidian-ical-plugin UID:dc8199829168b40e@obsidian-ical-plugin
-- [ ] id=61, todo, [due:: 2024-01-01] => UID:c83dac4a8fd949c6@obsidian-ical-plugin UID:e78cc1e0ba06077c@obsidian-ical-plugin
-- [ ] id=65, #tag, todo, [due:: 2024-01-01] => UID:d7768d21242ee2f5@obsidian-ical-plugin UID:c1902b2d8b54afe9@obsidian-ical-plugin
-- [ ] id=69, todo, [due:: 2024-01-01] [[wikilink link bare]] => UID:cbd8a0b80fc9d724@obsidian-ical-plugin UID:bac10cc690977262@obsidian-ical-plugin
-- [ ] id=73, todo, [due:: 2024-01-01] [[wikilink link bare|wikilink title]] => UID:2a37a87b36cb911f@obsidian-ical-plugin UID:21b66077d44e0a23@obsidian-ical-plugin
-- [ ] id=77, todo, [due:: 2024-01-01] [markdown title](markdown link) => UID:33b95436406917b2@obsidian-ical-plugin UID:7876650c066bc918@obsidian-ical-plugin
-- [ ] id=81, todo, 📅 2024-01-01 => UID:13c9ffdc34a66cb0@obsidian-ical-plugin UID:5d52c6ba8355adde@obsidian-ical-plugin
-- [ ] id=85, todo, 📅 2024-01-01 ➕ 2024-01-01 => UID:f8d9548756aff31b@obsidian-ical-plugin UID:2e7939e3a193e5af@obsidian-ical-plugin
-- [ ] id=89, todo, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 => UID:a9ab85f7042ff9b3@obsidian-ical-plugin UID:bd4d073333b81cd7@obsidian-ical-plugin
+- [ ] id=53, todo, 📅 2024-01-01 [[wikilink link bare|wikilink title]] => UID:4d26b278012346dc@obsidian-ical-plugin UID:45cbe086fc036d6a@obsidian-ical-plugin
+- [ ] id=57, todo, 📅 2024-01-01 [markdown title](markdown link) => UID:29bf4a7d6fb643d9@obsidian-ical-plugin UID:3f3ffcd9c7ea8bbd@obsidian-ical-plugin
+- [ ] id=61, todo, [due:: 2024-01-01] => UID:ccc1d6fbd8d7c147@obsidian-ical-plugin UID:9867f7f71f888cdb@obsidian-ical-plugin
+- [ ] id=65, #tag, todo, [due:: 2024-01-01] => UID:d6ecaf2c65ab8f90@obsidian-ical-plugin UID:6cfb6a6a963f947e@obsidian-ical-plugin
+- [ ] id=69, todo, [due:: 2024-01-01] [[wikilink link bare]] => UID:fecc006129471d7d@obsidian-ical-plugin UID:7ba4be6d2fe0b701@obsidian-ical-plugin
+- [ ] id=73, todo, [due:: 2024-01-01] [[wikilink link bare|wikilink title]] => UID:afa27e462d79e05a@obsidian-ical-plugin UID:b0c86ffc3514c9f0@obsidian-ical-plugin
+- [ ] id=77, todo, [due:: 2024-01-01] [markdown title](markdown link) => UID:6129fc0741eafc13@obsidian-ical-plugin UID:0f3f7463d4523cf7@obsidian-ical-plugin
+- [ ] id=81, todo, 📅 2024-01-01 => UID:68c419c57b169a49@obsidian-ical-plugin UID:6e4b205161a0364d@obsidian-ical-plugin
+- [ ] id=85, todo, 📅 2024-01-01 ➕ 2024-01-01 => UID:c829275f50ca0523@obsidian-ical-plugin UID:7782b0cb7e726ca7@obsidian-ical-plugin
+- [ ] id=89, todo, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 => UID:33f32a1a76dc96d6@obsidian-ical-plugin UID:d0f795d095e4386c@obsidian-ical-plugin
 - [ ] id=9, todo, no dates, [[wikilink link bare]] => UID:9219daa31b9301bf@obsidian-ical-plugin
-- [ ] id=93, todo, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 => UID:03e2f79bc63ea11f@obsidian-ical-plugin UID:e295b557f23d3a23@obsidian-ical-plugin
-- [ ] id=97, todo, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ✅ 2024-01-01 => UID:29ead6626f76f446@obsidian-ical-plugin UID:b2ca5e08ac8076fc@obsidian-ical-plugin
-- [ ] Inline time 📅 2026-12-20 10:00 - 11:00 => UID:682a4352de3494de@obsidian-ical-plugin UID:22262e184cfaafc4@obsidian-ical-plugin
-- [ ] Late 23:29 📅 2026-12-20 => UID:78c2b53793b56e43@obsidian-ical-plugin UID:2a226c731b7fba87@obsidian-ical-plugin
-- [ ] Late 23:30 📅 2026-12-20 => UID:8ed402375a8e364b@obsidian-ical-plugin UID:95c4eb7354e216ff@obsidian-ical-plugin
-- [ ] Late call 📅 2026-12-20 23:45 => UID:ebb793086f5fcad4@obsidian-ical-plugin UID:03018c76c38098b2@obsidian-ical-plugin
-- [ ] Leap 🛫 2028-02-28 📅 2028-02-29 => UID:6510be0ef4b2a9da@obsidian-ical-plugin UID:f351a854b9753670@obsidian-ical-plugin
-- [ ] Leap due 📅 2028-02-29 => UID:1169cff864633b5c@obsidian-ical-plugin UID:9db3cd060fa67aea@obsidian-ical-plugin
-- [ ] Leap range 🛫 2028-02-28 📅 2028-02-29 => UID:e1a5b8698cf7a34d@obsidian-ical-plugin UID:95f18d05750832f1@obsidian-ical-plugin
-- [ ] Long range 🛫 2026-01-01 📅 2026-12-31 => UID:4fffa8dec969a32a@obsidian-ical-plugin UID:af37b004fd2bd360@obsidian-ical-plugin
-- [ ] Lunch 📅 2026-12-20 12:00 => UID:725f265bb79feff7@obsidian-ical-plugin UID:a5d2d417d0db122b@obsidian-ical-plugin
-- [ ] Meeting 📅 2026-12-20 10:00 - 11:00 => UID:ad442f4396c57377@obsidian-ical-plugin UID:04d2a98f013d6cab@obsidian-ical-plugin
-- [ ] Plain task 📅 2024-05-01 => UID:6eac08266145dc6a@obsidian-ical-plugin UID:6d39209c16639ca0@obsidian-ical-plugin
-- [ ] Plan Oliver's birthday party 📅 2025-06-04 => UID:93460f62ed0469be@obsidian-ical-plugin UID:b4b741083f207ee4@obsidian-ical-plugin
-- [ ] Priority ⏫ 📅 2026-12-22 => UID:21463077487fe263@obsidian-ical-plugin UID:33b832b3416895e7@obsidian-ical-plugin
-- [ ] Recurring 🔁 every week 📅 2026-12-21 => UID:91469fe35091385f@obsidian-ical-plugin UID:6f16de6f224e0a63@obsidian-ical-plugin
+- [ ] id=93, todo, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 => UID:8872a35bec1dccff@obsidian-ical-plugin UID:ccda63176ff40fc3@obsidian-ical-plugin
+- [ ] id=97, todo, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ✅ 2024-01-01 => UID:c6ddde41338703ad@obsidian-ical-plugin UID:c8c5640dffe0d691@obsidian-ical-plugin
+- [ ] Inline time 📅 2026-12-20 10:00 - 11:00 => UID:9dccda07a31f812b@obsidian-ical-plugin UID:c0b71e631cea659f@obsidian-ical-plugin
+- [ ] Late 23:29 📅 2026-12-20 => UID:d4659679df94217d@obsidian-ical-plugin UID:f5c9df35a6854301@obsidian-ical-plugin
+- [ ] Late 23:30 📅 2026-12-20 => UID:f7fd2d9317244e67@obsidian-ical-plugin UID:c148d37fbdd8053b@obsidian-ical-plugin
+- [ ] Late call 📅 2026-12-20 23:45 => UID:3c7f4799872fa305@obsidian-ical-plugin UID:0f7df395e568e0d9@obsidian-ical-plugin
+- [ ] Leap 🛫 2028-02-28 📅 2028-02-29 => UID:6c58087b90543a27@obsidian-ical-plugin UID:79f48077ab3d97fb@obsidian-ical-plugin
+- [ ] Leap due 📅 2028-02-29 => UID:ca82a9f365b84eff@obsidian-ical-plugin UID:ac8a4b9f5e2255c3@obsidian-ical-plugin
+- [ ] Leap range 🛫 2028-02-28 📅 2028-02-29 => UID:3e7b1d6477744268@obsidian-ical-plugin UID:83a644727fc39ae6@obsidian-ical-plugin
+- [ ] Long range 🛫 2026-01-01 📅 2026-12-31 => UID:12807104b4a922b0@obsidian-ical-plugin UID:bde1ff52fdfc0fde@obsidian-ical-plugin
+- [ ] Lunch 📅 2026-12-20 12:00 => UID:c716a3b572253229@obsidian-ical-plugin UID:4fc60fa145bc82ed@obsidian-ical-plugin
+- [ ] Meeting 📅 2026-12-20 10:00 - 11:00 => UID:c947247a4e7c4c96@obsidian-ical-plugin UID:21ac0e70b117342c@obsidian-ical-plugin
+- [ ] Plain task 📅 2024-05-01 => UID:26337c45d972da61@obsidian-ical-plugin UID:e666b3d15ba989f5@obsidian-ical-plugin
+- [ ] Plan Oliver's birthday party 📅 2025-06-04 => UID:5cb81cc65d5eadc2@obsidian-ical-plugin UID:ca70d77ca3d15a88@obsidian-ical-plugin
+- [ ] Priority ⏫ 📅 2026-12-22 => UID:fb957b0ae3174026@obsidian-ical-plugin UID:be1a29a0cddeae1c@obsidian-ical-plugin
+- [ ] Recurring 🔁 every week 📅 2026-12-21 => UID:a312f02f2807552b@obsidian-ical-plugin UID:b3636ffbf81d619f@obsidian-ical-plugin
 - [ ] reminder 17:00 => UID:07c40ffa3c753976@obsidian-ical-plugin
-- [ ] Reporter case 📅 2024-05-01 => UID:a733c0a40e4527c0@obsidian-ical-plugin UID:f1b550b226c47bce@obsidian-ical-plugin
-- [ ] Same day 🛫 2026-11-01 📅 2026-11-01 => UID:70a26ee4d2595878@obsidian-ical-plugin UID:e0fd2cf271c2b116@obsidian-ical-plugin
-- [ ] Same day range 🛫 2026-11-01 📅 2026-11-01 => UID:8d59cdb3a49221cf@obsidian-ical-plugin UID:b571c55f251a5873@obsidian-ical-plugin
-- [ ] Scheduled and due ⏳ 2026-12-18 📅 2026-12-20 => UID:655f11a428f6d1c8@obsidian-ical-plugin UID:dc49bbb246b8cf06@obsidian-ical-plugin
-- [ ] Scheduled only ⏳ 2026-12-20 => UID:c931678dbdd5bb11@obsidian-ical-plugin UID:cf13fd09172d79c5@obsidian-ical-plugin
-- [ ] Start only 🛫 2026-12-15 => UID:64cf9f0f23c9b05b@obsidian-ical-plugin UID:f192521b9a87fcef@obsidian-ical-plugin
-- [ ] Start scheduled due 🛫 2026-12-15 ⏳ 2026-12-18 📅 2026-12-20 => UID:ffa9f0d48c2b4e30@obsidian-ical-plugin UID:36b3e7c2304b625e@obsidian-ical-plugin
-- [ ] Start time only 📅 2026-12-20 10:00 => UID:a402516f568e0aeb@obsidian-ical-plugin UID:3ab1e83b6115125f@obsidian-ical-plugin
-- [ ] test start but no due date 📅 2023-12-08 [[wikilink link 1 bare]] => UID:42ea79c5aa64ee41@obsidian-ical-plugin UID:fc6b4051e47dd095@obsidian-ical-plugin
-- [ ] test start but no due date 📅 2023-12-09 [[wikilink link 1 bare]] => UID:11a144bfbe73a013@obsidian-ical-plugin UID:ae58646bbb65a8f7@obsidian-ical-plugin
-- [ ] test start but no due date 📅 2023-12-10 [[wikilink link 1 bare]] => UID:a79bc2842798ba18@obsidian-ical-plugin UID:d074e7d268949776@obsidian-ical-plugin
-- [ ] test start but no due date 📅 2023-12-11 [[wikilink link 2|wikilink title 1]] => UID:d7add838b5d7d3fc@obsidian-ical-plugin UID:624077461e83acca@obsidian-ical-plugin
-- [ ] test start but no due date 📅 2023-12-12 [[wikilink link 3|wikilink title 2]] => UID:c7ef7caa3ac067fe@obsidian-ical-plugin UID:5bb2690034621c24@obsidian-ical-plugin
-- [ ] test start but no due date 📅 2023-12-13 [markdown title 1](markdown link 1) => UID:54aaf7c2e548c6d6@obsidian-ical-plugin UID:332baba88c0ac86c@obsidian-ical-plugin
-- [ ] test start but no due date 📅 2023-12-14  [markdown title 2](tmarkdown link 2) => UID:554f65a52f7a6af9@obsidian-ical-plugin UID:9ce7c271eaafb91d@obsidian-ical-plugin
-- [ ] test start but no due date 📅 2023-12-15  [markdown title 3](markdown link 3) => UID:4aeea4b7f17d51a3@obsidian-ical-plugin UID:8ac83ef30f988227@obsidian-ical-plugin
-- [ ] Todo task 📅 2026-04-20 => UID:ee027e43834708b7@obsidian-ical-plugin UID:1ece1e8f807d06eb@obsidian-ical-plugin
-- [ ] Trip 🛫 2026-12-30 📅 2027-01-02 => UID:ada6b6fe2bba68da@obsidian-ical-plugin UID:a59f696410bd1370@obsidian-ical-plugin
-- [ ] Two bare dates 2026-12-28 and 2026-12-29 => UID:efab2b5a10b9c296@obsidian-ical-plugin UID:20258710f7b5d62c@obsidian-ical-plugin
+- [ ] Reporter case 📅 2024-05-01 => UID:635169f70b4c4d8b@obsidian-ical-plugin UID:14e39333016cad3f@obsidian-ical-plugin
+- [ ] Same day 🛫 2026-11-01 📅 2026-11-01 => UID:688a91349bc83898@obsidian-ical-plugin UID:849a65624b0002f6@obsidian-ical-plugin
+- [ ] Same day range 🛫 2026-11-01 📅 2026-11-01 => UID:b7e5d9ebd08ca427@obsidian-ical-plugin UID:6ab9e2c7d35495fb@obsidian-ical-plugin
+- [ ] Scheduled and due ⏳ 2026-12-18 📅 2026-12-20 => UID:6fe43dce554116fa@obsidian-ical-plugin UID:a17845145271e050@obsidian-ical-plugin
+- [ ] Scheduled only ⏳ 2026-12-20 => UID:84284bfbe42a6c7f@obsidian-ical-plugin UID:14e8aef7d5ba3e43@obsidian-ical-plugin
+- [ ] Start only 🛫 2026-12-15 => UID:c0e2de3315e784a7@obsidian-ical-plugin UID:f942f2df0914e77b@obsidian-ical-plugin
+- [ ] Start scheduled due 🛫 2026-12-15 ⏳ 2026-12-18 📅 2026-12-20 => UID:9f80c8be67fce7fa@obsidian-ical-plugin UID:adb0bf24d1bab350@obsidian-ical-plugin
+- [ ] Start time only 📅 2026-12-20 10:00 => UID:02bb84fa22eb14de@obsidian-ical-plugin UID:53f4abf0f50e2fc4@obsidian-ical-plugin
+- [ ] test start but no due date 📅 2023-12-08 [[wikilink link 1 bare]] => UID:52b5af9f77bb08d3@obsidian-ical-plugin UID:dde1b40be316a9b7@obsidian-ical-plugin
+- [ ] test start but no due date 📅 2023-12-09 [[wikilink link 1 bare]] => UID:e82dff064ed8772a@obsidian-ical-plugin UID:d3f4abbc4d93cf60@obsidian-ical-plugin
+- [ ] test start but no due date 📅 2023-12-10 [[wikilink link 1 bare]] => UID:03688b14c26bc600@obsidian-ical-plugin UID:3d6380021e24e40e@obsidian-ical-plugin
+- [ ] test start but no due date 📅 2023-12-11 [[wikilink link 2|wikilink title 1]] => UID:373f6617dbe64bfb@obsidian-ical-plugin UID:0d0a0c939518724f@obsidian-ical-plugin
+- [ ] test start but no due date 📅 2023-12-12 [[wikilink link 3|wikilink title 2]] => UID:5347889cfb3f2fa8@obsidian-ical-plugin UID:99f49d7a47c7ac26@obsidian-ical-plugin
+- [ ] test start but no due date 📅 2023-12-13 [markdown title 1](markdown link 1) => UID:c163135951b9bdc5@obsidian-ical-plugin UID:af2fb855dbd84c99@obsidian-ical-plugin
+- [ ] test start but no due date 📅 2023-12-14  [markdown title 2](tmarkdown link 2) => UID:d5344a96290c80fa@obsidian-ical-plugin UID:f6821d2c6161de50@obsidian-ical-plugin
+- [ ] test start but no due date 📅 2023-12-15  [markdown title 3](markdown link 3) => UID:09bc32d33f4381d7@obsidian-ical-plugin UID:2d5aebbf5093a9cb@obsidian-ical-plugin
+- [ ] Todo task 📅 2026-04-20 => UID:6b6a79f961e90fb5@obsidian-ical-plugin UID:52d6edb5b05864a9@obsidian-ical-plugin
+- [ ] Trip 🛫 2026-12-30 📅 2027-01-02 => UID:0692600b8d3db3df@obsidian-ical-plugin UID:1ee66227672a4ce3@obsidian-ical-plugin
+- [ ] Two bare dates 2026-12-28 and 2026-12-29 => UID:b7aa8b49ae4fb31d@obsidian-ical-plugin UID:418b4ca562f588e1@obsidian-ical-plugin
 - [ ] Two digit day 📅 2026-1-5 => UID:15f625af2a29898b@obsidian-ical-plugin
-- [ ] Update LinkedIn profile 📅 2025-06-04 => UID:161be671d20c393d@obsidian-ical-plugin UID:6ef33e5dfcfcddc1@obsidian-ical-plugin
-- [ ] US 🛫 2026-10-31 📅 2026-11-01 => UID:fce174f076e8d974@obsidian-ical-plugin UID:d319f60e0d58fc12@obsidian-ical-plugin
-- [ ] US DST range 🛫 2026-10-31 📅 2026-11-02 => UID:dde25c59946cee0d@obsidian-ical-plugin UID:9b384b55d76fe8b1@obsidian-ical-plugin
-- [ ] Watch lecture 📅 2026-10-30 => UID:de77b73d6fcfbde9@obsidian-ical-plugin UID:31411799058053ad@obsidian-ical-plugin
-- [ ] Watch lecture 📅 2026-10-30 🛫 2026-10-29 => UID:993dce107e19b50c@obsidian-ical-plugin UID:155e806e1e51037a@obsidian-ical-plugin
-- [ ] Year end range 🛫 2026-12-30 📅 2027-01-02 => UID:0b4b319cbe159650@obsidian-ical-plugin UID:7347507abdd6e33e@obsidian-ical-plugin
+- [ ] Update LinkedIn profile 📅 2025-06-04 => UID:af290dfd1928d589@obsidian-ical-plugin UID:f9b4ab59c3c46d8d@obsidian-ical-plugin
+- [ ] US 🛫 2026-10-31 📅 2026-11-01 => UID:f34c35d0abb1a75c@obsidian-ical-plugin UID:a32dbf2e052e3eea@obsidian-ical-plugin
+- [ ] US DST range 🛫 2026-10-31 📅 2026-11-02 => UID:47a4bf7df61c63f9@obsidian-ical-plugin UID:de45b3d99c92041d@obsidian-ical-plugin
+- [ ] Watch lecture 📅 2026-10-30 => UID:d8948985feec7b49@obsidian-ical-plugin UID:5dfa6311636d394d@obsidian-ical-plugin
+- [ ] Watch lecture 📅 2026-10-30 🛫 2026-10-29 => UID:a04c25216d306f25@obsidian-ical-plugin UID:e59c332d1e0c50b9@obsidian-ical-plugin
+- [ ] Year end range 🛫 2026-12-30 📅 2027-01-02 => UID:1440c8cda0eba0f9@obsidian-ical-plugin UID:67fb574960919b1d@obsidian-ical-plugin
 - [-] Cancelled chore => UID:47dc29d065db66a4@obsidian-ical-plugin
-- [-] Cancelled meeting 📅 2026-04-20 => UID:7671fecaf300386e@obsidian-ical-plugin UID:e6ffa560a480c4b4@obsidian-ical-plugin
-- [-] Cancelled task 📅 2026-04-20 => UID:5fee9f889a19ce24@obsidian-ical-plugin UID:e3f8cdf6fad4f762@obsidian-ical-plugin
-- [-] Cancelled with due 📅 2026-12-10 => UID:1e4cd6c031f82ffc@obsidian-ical-plugin UID:876b16fe6fcb40ca@obsidian-ical-plugin
-- [-] id=103, cancelled, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ❌ 2024-01-01 => UID:3d3b55cfa8ab3a73@obsidian-ical-plugin UID:fbc746dbe7f79297@obsidian-ical-plugin
-- [-] id=107, cancelled, [due:: 2024-01-01] => UID:60dacff2bf912886@obsidian-ical-plugin UID:5d8bf578a23b863c@obsidian-ical-plugin
+- [-] Cancelled meeting 📅 2026-04-20 => UID:6137ae4c98aa2798@obsidian-ical-plugin UID:654f6fca89f86ff6@obsidian-ical-plugin
+- [-] Cancelled task 📅 2026-04-20 => UID:7574435202613ed6@obsidian-ical-plugin UID:c1b42e181849306c@obsidian-ical-plugin
+- [-] Cancelled with due 📅 2026-12-10 => UID:20b62f43495da777@obsidian-ical-plugin UID:2d98a98f744588ab@obsidian-ical-plugin
+- [-] id=103, cancelled, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ❌ 2024-01-01 => UID:6897d04ae2e5504e@obsidian-ical-plugin UID:78de0de0a4717854@obsidian-ical-plugin
+- [-] id=107, cancelled, [due:: 2024-01-01] => UID:dc933e230a696b87@obsidian-ical-plugin UID:86f69aafcb7f921b@obsidian-ical-plugin
 - [-] id=11, cancelled, no dates, [[wikilink link bare]] => UID:0b141ce10ad76c3d@obsidian-ical-plugin
-- [-] id=111, cancelled, [due:: 2024-01-01] [created:: 2024-01-01] => UID:81f31f3c8d796e48@obsidian-ical-plugin UID:09bc795ab73ad486@obsidian-ical-plugin
-- [-] id=115, cancelled, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] => UID:0afc150c205a0260@obsidian-ical-plugin UID:bda7978a6ecd112e@obsidian-ical-plugin
-- [-] id=119, cancelled, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] => UID:d9373d0fc45a1643@obsidian-ical-plugin UID:c5f23c1b5944b287@obsidian-ical-plugin
-- [-] id=123, cancelled, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [completion:: 2024-01-01] => UID:406f5c3706fdb1d3@obsidian-ical-plugin UID:6f6e297314ed04b7@obsidian-ical-plugin
-- [-] id=127, cancelled, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [cancelled:: 2024-01-01] => UID:bd805e59e1970ebd@obsidian-ical-plugin UID:4ddc41559aabee41@obsidian-ical-plugin
+- [-] id=111, cancelled, [due:: 2024-01-01] [created:: 2024-01-01] => UID:c1795cfcc67b5ea8@obsidian-ical-plugin UID:43666e1ae766d926@obsidian-ical-plugin
+- [-] id=115, cancelled, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] => UID:d9e1cf55978d2859@obsidian-ical-plugin UID:33099101e37c693d@obsidian-ical-plugin
+- [-] id=119, cancelled, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] => UID:71da7eaf57b1fce3@obsidian-ical-plugin UID:78c2277b325a5567@obsidian-ical-plugin
+- [-] id=123, cancelled, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [completion:: 2024-01-01] => UID:bee3303ca2843c10@obsidian-ical-plugin UID:b439245a5979c9fe@obsidian-ical-plugin
+- [-] id=127, cancelled, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [cancelled:: 2024-01-01] => UID:a0d4a2549e79d208@obsidian-ical-plugin UID:82d9f04274de3246@obsidian-ical-plugin
 - [-] id=15, cancelled, no dates, [[wikilink link bare|wikilink title]] => UID:6dd5aea9769dfe65@obsidian-ical-plugin
 - [-] id=19, cancelled, no dates, [markdown title](markdown link) => UID:cac7f5aaf0160256@obsidian-ical-plugin
-- [-] id=23, cancelled, bare date, 2024-01-01 => UID:e2b0bf95886ea811@obsidian-ical-plugin UID:81dff0419efc20c5@obsidian-ical-plugin
-- [-] id=27, #tag, cancelled, bare date, 2024-01-01 => UID:5394fe1a3481cf6e@obsidian-ical-plugin UID:60d271d0084f29b4@obsidian-ical-plugin
+- [-] id=23, cancelled, bare date, 2024-01-01 => UID:59c71a9068fe2ddc@obsidian-ical-plugin UID:99fa81ee808bc26a@obsidian-ical-plugin
+- [-] id=27, #tag, cancelled, bare date, 2024-01-01 => UID:fece4e8b438763ef@obsidian-ical-plugin UID:3bdf39a7c95e6153@obsidian-ical-plugin
 - [-] id=3, cancelled, no dates => UID:e618989c69528660@obsidian-ical-plugin
-- [-] id=31, cancelled, bare date, [[wikilink link bare]], 2024-01-01 => UID:a5d07a524e59bd36@obsidian-ical-plugin UID:92e21b1841a3da0c@obsidian-ical-plugin
-- [-] id=35, cancelled, bare date, [[wikilink link bare|wikilink title]], 2024-01-01 => UID:f9edeabed30cc142@obsidian-ical-plugin UID:d8e915246df36508@obsidian-ical-plugin
-- [-] id=39, cancelled, bare date, [markdown title](markdown link), 2024-01-01 => UID:eff6ca651c9c5439@obsidian-ical-plugin UID:23e940314d0b3f5d@obsidian-ical-plugin
-- [-] id=43, cancelled, 📅 2024-01-01 => UID:69a35d930ba6611f@obsidian-ical-plugin UID:d879e37f639c7a23@obsidian-ical-plugin
-- [-] id=47, #tag, cancelled, 📅 2024-01-01 => UID:06a73f2e57b010da@obsidian-ical-plugin UID:983231b4a5d50b70@obsidian-ical-plugin
-- [-] id=51, cancelled, 📅 2024-01-01 [[wikilink link bare]] => UID:25cc9aa8991c625c@obsidian-ical-plugin UID:60475dd6bde18fea@obsidian-ical-plugin
-- [-] id=55, cancelled, 📅 2024-01-01 [[wikilink link bare|wikilink title]] => UID:7983b2ecd41f39d0@obsidian-ical-plugin UID:a68dc92a83519dbe@obsidian-ical-plugin
-- [-] id=59, cancelled, 📅 2024-01-01 [markdown title](markdown link) => UID:b4bc0b35a34d9db1@obsidian-ical-plugin UID:1fa48a21bec85b25@obsidian-ical-plugin
-- [-] id=63, cancelled, [due:: 2024-01-01] => UID:f1b36809ac4005e5@obsidian-ical-plugin UID:01aa37652de54b79@obsidian-ical-plugin
-- [-] id=67, #tag, cancelled, [due:: 2024-01-01] => UID:ec179a3c93055cf8@obsidian-ical-plugin UID:0eb5125a899fee96@obsidian-ical-plugin
+- [-] id=31, cancelled, bare date, [[wikilink link bare]], 2024-01-01 => UID:d8d79ec3cb34f3b7@obsidian-ical-plugin UID:bff2fc0fad3be7eb@obsidian-ical-plugin
+- [-] id=35, cancelled, bare date, [[wikilink link bare|wikilink title]], 2024-01-01 => UID:cc3bb0afd74a8323@obsidian-ical-plugin UID:9e062d7ba7b526a7@obsidian-ical-plugin
+- [-] id=39, cancelled, bare date, [markdown title](markdown link), 2024-01-01 => UID:374da1e02c65de64@obsidian-ical-plugin UID:1c39b6dee92b8aa2@obsidian-ical-plugin
+- [-] id=43, cancelled, 📅 2024-01-01 => UID:1a94e51e061a305a@obsidian-ical-plugin UID:6a16f244c843b9f0@obsidian-ical-plugin
+- [-] id=47, #tag, cancelled, 📅 2024-01-01 => UID:09f14e5ff938ffdb@obsidian-ical-plugin UID:d7c4edcbb5483b6f@obsidian-ical-plugin
+- [-] id=51, cancelled, 📅 2024-01-01 [[wikilink link bare]] => UID:4d0a6d9142011bd5@obsidian-ical-plugin UID:81cd73bd411e9409@obsidian-ical-plugin
+- [-] id=55, cancelled, 📅 2024-01-01 [[wikilink link bare|wikilink title]] => UID:337f4cd5ef1745a9@obsidian-ical-plugin UID:550d9d817b2a8d6d@obsidian-ical-plugin
+- [-] id=59, cancelled, 📅 2024-01-01 [markdown title](markdown link) => UID:fbeeaff076bb2ebc@obsidian-ical-plugin UID:3d46cf0edd5d738a@obsidian-ical-plugin
+- [-] id=63, cancelled, [due:: 2024-01-01] => UID:1690f634fc653b40@obsidian-ical-plugin UID:fa2b6c6282fc864e@obsidian-ical-plugin
+- [-] id=67, #tag, cancelled, [due:: 2024-01-01] => UID:e5fe6c656fcb3e91@obsidian-ical-plugin UID:e59d16317dffd445@obsidian-ical-plugin
 - [-] id=7, #tag, cancelled, no dates => UID:145dd5f12dc9d595@obsidian-ical-plugin
-- [-] id=71, cancelled, [due:: 2024-01-01] [[wikilink link bare]] => UID:8e6ce446434b2c8a@obsidian-ical-plugin UID:bbe271fc66bf7780@obsidian-ical-plugin
-- [-] id=75, cancelled, [due:: 2024-01-01] [[wikilink link bare|wikilink title]] => UID:ebe04b0e1b7ff232@obsidian-ical-plugin UID:887ce7540613c898@obsidian-ical-plugin
-- [-] id=79, cancelled, [due:: 2024-01-01] [markdown title](markdown link) => UID:4843ff8b0134e547@obsidian-ical-plugin UID:52dfc4a7814978db@obsidian-ical-plugin
-- [-] id=83, cancelled, 📅 2024-01-01 => UID:d803d31fb145daa3@obsidian-ical-plugin UID:6fc0828bf0547d27@obsidian-ical-plugin
-- [-] id=87, cancelled, 📅 2024-01-01 ➕ 2024-01-01 => UID:e600516c432be100@obsidian-ical-plugin UID:6e3330aaf07c550e@obsidian-ical-plugin
-- [-] id=91, cancelled, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 => UID:018d4fb1a0e3eab5@obsidian-ical-plugin UID:860b169d42a815a9@obsidian-ical-plugin
-- [-] id=95, cancelled, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 => UID:da2ebd323dcc3e46@obsidian-ical-plugin UID:71fa26b865e214fc@obsidian-ical-plugin
-- [-] id=99, cancelled, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ✅ 2024-01-01 => UID:9b3355d10d07abed@obsidian-ical-plugin UID:3d8cdffd792f7ad1@obsidian-ical-plugin
-- [/] id=100, in progress, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ✅ 2024-01-01 => UID:fa74507f1cded1fb@obsidian-ical-plugin UID:ffa5082bfa7e444f@obsidian-ical-plugin
-- [/] id=104, in progress, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ❌ 2024-01-01 => UID:9a90a8dd696cb699@obsidian-ical-plugin UID:078802799b97537d@obsidian-ical-plugin
-- [/] id=108, in progress, [due:: 2024-01-01] => UID:a0b30fd86a8b5274@obsidian-ical-plugin UID:89f64f26a1ecc712@obsidian-ical-plugin
-- [/] id=112, in progress, [due:: 2024-01-01] [created:: 2024-01-01] => UID:aefbfd66f5db24a2@obsidian-ical-plugin UID:045b10dc2277bba8@obsidian-ical-plugin
-- [/] id=116, in progress, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] => UID:22b916faa85bcb7e@obsidian-ical-plugin UID:4c0ad1f0f77a16a4@obsidian-ical-plugin
+- [-] id=71, cancelled, [due:: 2024-01-01] [[wikilink link bare]] => UID:46b4635732402a8b@obsidian-ical-plugin UID:266159d35df6243f@obsidian-ical-plugin
+- [-] id=75, cancelled, [due:: 2024-01-01] [[wikilink link bare|wikilink title]] => UID:519ac97fb1c2e293@obsidian-ical-plugin UID:72d9ab2b9535e077@obsidian-ical-plugin
+- [-] id=79, cancelled, [due:: 2024-01-01] [markdown title](markdown link) => UID:4544f2d68d4ab3c2@obsidian-ical-plugin UID:25bb6d6c61e1ac88@obsidian-ical-plugin
+- [-] id=83, cancelled, 📅 2024-01-01 => UID:cff0cfdab0489aee@obsidian-ical-plugin UID:aa0bd09037885c34@obsidian-ical-plugin
+- [-] id=87, cancelled, 📅 2024-01-01 ➕ 2024-01-01 => UID:0c75192c0b38e820@obsidian-ical-plugin UID:21d3586a637d0fee@obsidian-ical-plugin
+- [-] id=91, cancelled, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 => UID:79af85e4ea4089f8@obsidian-ical-plugin UID:1816b9f27fed5596@obsidian-ical-plugin
+- [-] id=95, cancelled, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 => UID:74151472a66ce2d6@obsidian-ical-plugin UID:e6cb1ef8ac059c6c@obsidian-ical-plugin
+- [-] id=99, cancelled, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ✅ 2024-01-01 => UID:dd61f7a68f67716a@obsidian-ical-plugin UID:e12cf31c86233ba0@obsidian-ical-plugin
+- [/] id=100, in progress, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ✅ 2024-01-01 => UID:b97491e486b0e658@obsidian-ical-plugin UID:6a997df2251393b6@obsidian-ical-plugin
+- [/] id=104, in progress, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ❌ 2024-01-01 => UID:c7ab32086d9da914@obsidian-ical-plugin UID:03027176efc11ff2@obsidian-ical-plugin
+- [/] id=108, in progress, [due:: 2024-01-01] => UID:4689a6414566244d@obsidian-ical-plugin UID:1a127c0d503b15f1@obsidian-ical-plugin
+- [/] id=112, in progress, [due:: 2024-01-01] [created:: 2024-01-01] => UID:67702886873db7b2@obsidian-ical-plugin UID:283d5c3cd105a918@obsidian-ical-plugin
+- [/] id=116, in progress, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] => UID:31a177fb11209c1f@obsidian-ical-plugin UID:5286d2f75ece4b23@obsidian-ical-plugin
 - [/] id=12, in progress, no dates, [[wikilink link bare]] => UID:12d511cbccaf4207@obsidian-ical-plugin
-- [/] id=120, in progress, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] => UID:932f6c869491ff32@obsidian-ical-plugin UID:5d35083c2499cf98@obsidian-ical-plugin
-- [/] id=124, in progress, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [completion:: 2024-01-01] => UID:2626f9057e8d0709@obsidian-ical-plugin UID:121fb5916446120d@obsidian-ical-plugin
-- [/] id=128, in progress, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [cancelled:: 2024-01-01] => UID:fe4dd0230fb7fc4f@obsidian-ical-plugin UID:1f5bc0af538f57f3@obsidian-ical-plugin
+- [/] id=120, in progress, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] => UID:7088f7567753b352@obsidian-ical-plugin UID:8189d6ec6e476df8@obsidian-ical-plugin
+- [/] id=124, in progress, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [completion:: 2024-01-01] => UID:0240879a1ddccb46@obsidian-ical-plugin UID:efec4250e6539bfc@obsidian-ical-plugin
+- [/] id=128, in progress, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [cancelled:: 2024-01-01] => UID:3ba1d9fe191a60ea@obsidian-ical-plugin UID:ba6eba64d66a5a20@obsidian-ical-plugin
 - [/] id=16, in progress, no dates, [[wikilink link bare|wikilink title]] => UID:877ff01f81d1424b@obsidian-ical-plugin
 - [/] id=20, in progress, no dates, [markdown title](markdown link) => UID:941b52c130f71add@obsidian-ical-plugin
-- [/] id=24, in progress, bare date, 2024-01-01 => UID:9fb4f9af4e94bb43@obsidian-ical-plugin UID:c92cc07b35258187@obsidian-ical-plugin
-- [/] id=28, #tag, in progress, bare date, 2024-01-01 => UID:c3a6052c21a6b458@obsidian-ical-plugin UID:af9abc6a87e43db6@obsidian-ical-plugin
-- [/] id=32, in progress, bare date, [[wikilink link bare]], 2024-01-01 => UID:253ef34c2c1f0140@obsidian-ical-plugin UID:1e3c16ca31de184e@obsidian-ical-plugin
-- [/] id=36, in progress, bare date, [[wikilink link bare|wikilink title]], 2024-01-01 => UID:a3ad14a427fbb7c8@obsidian-ical-plugin UID:fadaacb2db87c106@obsidian-ical-plugin
+- [/] id=24, in progress, bare date, 2024-01-01 => UID:1c4188aaa733efce@obsidian-ical-plugin UID:80742d00b5bda6d4@obsidian-ical-plugin
+- [/] id=28, #tag, in progress, bare date, 2024-01-01 => UID:f0970b95421b94b1@obsidian-ical-plugin UID:21fc7441a7bfe025@obsidian-ical-plugin
+- [/] id=32, in progress, bare date, [[wikilink link bare]], 2024-01-01 => UID:f5a121f5cbcf5699@obsidian-ical-plugin UID:175a9ee1101b337d@obsidian-ical-plugin
+- [/] id=36, in progress, bare date, [[wikilink link bare|wikilink title]], 2024-01-01 => UID:c60450cd8b655a61@obsidian-ical-plugin UID:1f91af4925f109f5@obsidian-ical-plugin
 - [/] id=4, in progress, no dates => UID:6d6ad1bed81d69ba@obsidian-ical-plugin
-- [/] id=40, in progress, bare date, [markdown title](markdown link), 2024-01-01 => UID:879caaec3e202de0@obsidian-ical-plugin UID:ca28f12a696863ae@obsidian-ical-plugin
-- [/] id=44, in progress, 📅 2024-01-01 => UID:3dfabbc50e184069@obsidian-ical-plugin UID:e713f651fa744b2d@obsidian-ical-plugin
-- [/] id=48, #tag, in progress, 📅 2024-01-01 => UID:891458b8e6d15bec@obsidian-ical-plugin UID:d26e74c6a45cce1a@obsidian-ical-plugin
-- [/] id=52, in progress, 📅 2024-01-01 [[wikilink link bare]] => UID:1553b32e7243f032@obsidian-ical-plugin UID:78f7edb4d9f10298@obsidian-ical-plugin
-- [/] id=56, in progress, 📅 2024-01-01 [[wikilink link bare|wikilink title]] => UID:25c3afa63116372a@obsidian-ical-plugin UID:0f1c5b1cdfb50f60@obsidian-ical-plugin
-- [/] id=60, in progress, 📅 2024-01-01 [markdown title](markdown link) => UID:08e0e318b65b64cc@obsidian-ical-plugin UID:0222b96615c7133a@obsidian-ical-plugin
-- [/] id=64, in progress, [due:: 2024-01-01] => UID:b55b162facd2dff3@obsidian-ical-plugin UID:2bc8b1fb8afb1317@obsidian-ical-plugin
-- [/] id=68, #tag, in progress, [due:: 2024-01-01] => UID:63a4bdd23ef97c26@obsidian-ical-plugin UID:63c24998763fe21c@obsidian-ical-plugin
-- [/] id=72, in progress, [due:: 2024-01-01] [[wikilink link bare]] => UID:93052c38436189fc@obsidian-ical-plugin UID:570fd346155f0eca@obsidian-ical-plugin
-- [/] id=76, in progress, [due:: 2024-01-01] [[wikilink link bare|wikilink title]] => UID:fa4e79ac04d07140@obsidian-ical-plugin UID:7f22f5ea918c684e@obsidian-ical-plugin
+- [/] id=40, in progress, bare date, [markdown title](markdown link), 2024-01-01 => UID:d1ed04d54d7968f9@obsidian-ical-plugin UID:30c10581b75df31d@obsidian-ical-plugin
+- [/] id=44, in progress, 📅 2024-01-01 => UID:c5927600ebd61314@obsidian-ical-plugin UID:a043a43e11d81df2@obsidian-ical-plugin
+- [/] id=48, #tag, in progress, 📅 2024-01-01 => UID:81fa78617f6dda25@obsidian-ical-plugin UID:a554666d3c09b1b9@obsidian-ical-plugin
+- [/] id=52, in progress, 📅 2024-01-01 [[wikilink link bare]] => UID:25f4e25f87557093@obsidian-ical-plugin UID:bc7709cb5fe4ca77@obsidian-ical-plugin
+- [/] id=56, in progress, 📅 2024-01-01 [[wikilink link bare|wikilink title]] => UID:7d7be27713dd8b6b@obsidian-ical-plugin UID:0255b8b340cf43df@obsidian-ical-plugin
+- [/] id=60, in progress, 📅 2024-01-01 [markdown title](markdown link) => UID:29304901a4ea0a45@obsidian-ical-plugin UID:f6c2c5cd0e556219@obsidian-ical-plugin
+- [/] id=64, in progress, [due:: 2024-01-01] => UID:5ff8392a04ce1abe@obsidian-ical-plugin UID:26813a80d5e6f1e4@obsidian-ical-plugin
+- [/] id=68, #tag, in progress, [due:: 2024-01-01] => UID:64124e4319d7a4e7@obsidian-ical-plugin UID:9f0f0e8f62a7f8bb@obsidian-ical-plugin
+- [/] id=72, in progress, [due:: 2024-01-01] [[wikilink link bare]] => UID:018c37e1bcbbf235@obsidian-ical-plugin UID:af8d28edd16f7c29@obsidian-ical-plugin
+- [/] id=76, in progress, [due:: 2024-01-01] [[wikilink link bare|wikilink title]] => UID:8c33d4157f894699@obsidian-ical-plugin UID:9f4309c15793037d@obsidian-ical-plugin
 - [/] id=8, #tag, in progress, no dates => UID:1b376da385d7b37f@obsidian-ical-plugin
-- [/] id=80, in progress, [due:: 2024-01-01] [markdown title](markdown link) => UID:15ad72a6b2d1d012@obsidian-ical-plugin UID:0a628c1c62e5f7b8@obsidian-ical-plugin
-- [/] id=84, in progress, 📅 2024-01-01 => UID:964afff959a3ac85@obsidian-ical-plugin UID:8b224fb56c730d59@obsidian-ical-plugin
-- [/] id=88, in progress, 📅 2024-01-01 ➕ 2024-01-01 => UID:35f5423af7369026@obsidian-ical-plugin UID:ac2c7730ec2a9e1c@obsidian-ical-plugin
-- [/] id=92, in progress, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 => UID:db6075e37c2c00b7@obsidian-ical-plugin UID:6d53b06f5c50eeeb@obsidian-ical-plugin
-- [/] id=96, in progress, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 => UID:5a3bd090e917c064@obsidian-ical-plugin UID:6bd0f3ee1703f0a2@obsidian-ical-plugin
-- [/] In progress 🛫 2026-12-01 📅 2026-12-10 => UID:29a1a94fdc739ecb@obsidian-ical-plugin UID:439d255bed6d007f@obsidian-ical-plugin
-- [/] In progress task 📅 2026-04-20 => UID:1f6af89d5feea789@obsidian-ical-plugin UID:689d3439f3e2a38d@obsidian-ical-plugin
-- [x] Book dentist appointment ✅ 2025-06-03 => UID:1fd1b31c17b16940@obsidian-ical-plugin UID:e93248fa9dd4504e@obsidian-ical-plugin
-- [x] Done 🛫 2026-12-30 📅 2027-01-02 ✅ 2027-01-03 => UID:a04d52f212b9649e@obsidian-ical-plugin UID:38e666783ce2b084@obsidian-ical-plugin
-- [x] Done task 📅 2026-04-20 => UID:55b2cabb604de8ff@obsidian-ical-plugin UID:abee3db76192e3c3@obsidian-ical-plugin
-- [x] Done with due ✅ 2026-12-11 📅 2026-12-10 => UID:1fa5f418485ab2dc@obsidian-ical-plugin UID:cc766466b7a6316a@obsidian-ical-plugin
+- [/] id=80, in progress, [due:: 2024-01-01] [markdown title](markdown link) => UID:d14add773acd4cb3@obsidian-ical-plugin UID:e779d1b3fba435d7@obsidian-ical-plugin
+- [/] id=84, in progress, 📅 2024-01-01 => UID:e5b68b6432494ca0@obsidian-ical-plugin UID:5c731e72accb6d6e@obsidian-ical-plugin
+- [/] id=88, in progress, 📅 2024-01-01 ➕ 2024-01-01 => UID:db92618a11b9bd06@obsidian-ical-plugin UID:c6662920cc3473bc@obsidian-ical-plugin
+- [/] id=92, in progress, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 => UID:904f19a6f631c1fa@obsidian-ical-plugin UID:d1e5491c12810150@obsidian-ical-plugin
+- [/] id=96, in progress, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 => UID:514951c0ecd561f4@obsidian-ical-plugin UID:182baffe24854592@obsidian-ical-plugin
+- [/] In progress 🛫 2026-12-01 📅 2026-12-10 => UID:e45a31d02d2c3384@obsidian-ical-plugin UID:ae73d32eba509002@obsidian-ical-plugin
+- [/] In progress task 📅 2026-04-20 => UID:7c9ef4131f919db7@obsidian-ical-plugin UID:d7bc72ff1917a5eb@obsidian-ical-plugin
+- [x] Book dentist appointment ✅ 2025-06-03 => UID:3161824302ce68df@obsidian-ical-plugin UID:a6670a8feec34be3@obsidian-ical-plugin
+- [x] Done 🛫 2026-12-30 📅 2027-01-02 ✅ 2027-01-03 => UID:2697894db37cb1c1@obsidian-ical-plugin UID:7ab814c9894eeb15@obsidian-ical-plugin
+- [x] Done task 📅 2026-04-20 => UID:64bc35d1fe50803d@obsidian-ical-plugin UID:67407ffde1e552c1@obsidian-ical-plugin
+- [x] Done with due ✅ 2026-12-11 📅 2026-12-10 => UID:e645e0bf2dc750fb@obsidian-ical-plugin UID:1fcd586becf0614f@obsidian-ical-plugin
 - [x] id=10, done, no dates, [[wikilink link bare]] => UID:ab34edbdb23155b9@obsidian-ical-plugin
-- [x] id=102, done, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ❌ 2024-01-01 => UID:23c3824bdd74d03f@obsidian-ical-plugin UID:3d49b967f3e5eb03@obsidian-ical-plugin
-- [x] id=106, done, [due:: 2024-01-01] => UID:e19b460e93d49852@obsidian-ical-plugin UID:000500542312fcf8@obsidian-ical-plugin
-- [x] id=110, done, [due:: 2024-01-01] [created:: 2024-01-01] => UID:7e0f4242895c3366@obsidian-ical-plugin UID:8fc6b7285cfcf55c@obsidian-ical-plugin
-- [x] id=114, done, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] => UID:88c85b6618b254d2@obsidian-ical-plugin UID:37833adc42b26278@obsidian-ical-plugin
-- [x] id=118, done, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] => UID:149a588df0a5d9f9@obsidian-ical-plugin UID:7a944809fc94a61d@obsidian-ical-plugin
-- [x] id=122, done, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [completion:: 2024-01-01] => UID:cfb1a81383f0626f@obsidian-ical-plugin UID:c7c2eeff20864cd3@obsidian-ical-plugin
-- [x] id=126, done, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [cancelled:: 2024-01-01] => UID:ff1f99553af51c39@obsidian-ical-plugin UID:fd369f018258975d@obsidian-ical-plugin
+- [x] id=102, done, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ❌ 2024-01-01 => UID:280e33266e925b9a@obsidian-ical-plugin UID:beed499c18af0730@obsidian-ical-plugin
+- [x] id=106, done, [due:: 2024-01-01] => UID:2ce9bc7fce565173@obsidian-ical-plugin UID:8795ec2b92527797@obsidian-ical-plugin
+- [x] id=110, done, [due:: 2024-01-01] [created:: 2024-01-01] => UID:d57920925e694746@obsidian-ical-plugin UID:d0d4fd58c04b8ffc@obsidian-ical-plugin
+- [x] id=114, done, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] => UID:09aec31725016543@obsidian-ical-plugin UID:46a63b935d313f87@obsidian-ical-plugin
+- [x] id=118, done, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] => UID:77aa589d8a4ab5b9@obsidian-ical-plugin UID:95405439968d73dd@obsidian-ical-plugin
+- [x] id=122, done, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [completion:: 2024-01-01] => UID:4b0c38e846f5079c@obsidian-ical-plugin UID:d6205716a8617b2a@obsidian-ical-plugin
+- [x] id=126, done, [due:: 2024-01-01] [created:: 2024-01-01] [scheduled:: 2024-01-01] [start:: 2024-01-01] [cancelled:: 2024-01-01] => UID:b61d81a00eadfff4@obsidian-ical-plugin UID:a0d3189ea7bc5f92@obsidian-ical-plugin
 - [x] id=14, done, no dates, [[wikilink link bare|wikilink title]] => UID:983a3955faf1f481@obsidian-ical-plugin
 - [x] id=18, done, no dates, [markdown title](markdown link) => UID:52a6ea46f217f0b2@obsidian-ical-plugin
 - [x] id=2, done, no dates => UID:cc1f076ed450590a@obsidian-ical-plugin
-- [x] id=22, done, bare date, 2024-01-01 => UID:b71c41fb6bcd169f@obsidian-ical-plugin UID:6482e0f752b32aa3@obsidian-ical-plugin
-- [x] id=26, #tag, done, bare date, 2024-01-01 => UID:f8bba34a7f6b58ae@obsidian-ical-plugin UID:bad1eee01797ddf4@obsidian-ical-plugin
-- [x] id=30, done, bare date, [[wikilink link bare]], 2024-01-01 => UID:bfd267b6e2a50b8a@obsidian-ical-plugin UID:518e838c92a9b480@obsidian-ical-plugin
-- [x] id=34, done, bare date, [[wikilink link bare|wikilink title]], 2024-01-01 => UID:1be791429be4ee06@obsidian-ical-plugin UID:4a402c28b12f66bc@obsidian-ical-plugin
-- [x] id=38, done, bare date, [markdown title](markdown link), 2024-01-01 => UID:8569eb29fc85a1cd@obsidian-ical-plugin UID:b5684bc5ba7f1e71@obsidian-ical-plugin
-- [x] id=42, done, 📅 2024-01-01 => UID:562871d5007429d9@obsidian-ical-plugin UID:6330e48136447dbd@obsidian-ical-plugin
-- [x] id=46, #tag, done, 📅 2024-01-01 => UID:cf8834fe3aa1ec5a@obsidian-ical-plugin UID:bcfdf364e7256df0@obsidian-ical-plugin
-- [x] id=50, done, 📅 2024-01-01 [[wikilink link bare]] => UID:5b47184cef219460@obsidian-ical-plugin UID:4e845dca67d8872e@obsidian-ical-plugin
-- [x] id=54, done, 📅 2024-01-01 [[wikilink link bare|wikilink title]] => UID:d29182e00d75f8b4@obsidian-ical-plugin UID:71a351de4e9eb252@obsidian-ical-plugin
-- [x] id=58, done, 📅 2024-01-01 [markdown title](markdown link) => UID:0410254907951965@obsidian-ical-plugin UID:ce814aa5e89c55f9@obsidian-ical-plugin
+- [x] id=22, done, bare date, 2024-01-01 => UID:9d8c73c6c23f59da@obsidian-ical-plugin UID:8ce6247cd4ad4670@obsidian-ical-plugin
+- [x] id=26, #tag, done, bare date, 2024-01-01 => UID:a62225fb3ed144af@obsidian-ical-plugin UID:91396cf730ad6013@obsidian-ical-plugin
+- [x] id=30, done, bare date, [[wikilink link bare]], 2024-01-01 => UID:f1bdfb87ca2a518b@obsidian-ical-plugin UID:d5acf6e3af24393f@obsidian-ical-plugin
+- [x] id=34, done, bare date, [[wikilink link bare|wikilink title]], 2024-01-01 => UID:b039f1f3db9f2507@obsidian-ical-plugin UID:ad1de39f9840ce9b@obsidian-ical-plugin
+- [x] id=38, done, bare date, [markdown title](markdown link), 2024-01-01 => UID:f40c731451862828@obsidian-ical-plugin UID:1d77f802c3fd45a6@obsidian-ical-plugin
+- [x] id=42, done, 📅 2024-01-01 => UID:7aa33950cb0e1c44@obsidian-ical-plugin UID:c4402dae5b4110c2@obsidian-ical-plugin
+- [x] id=46, #tag, done, 📅 2024-01-01 => UID:2f15226f6d5c9f5b@obsidian-ical-plugin UID:be40d33b48f369ef@obsidian-ical-plugin
+- [x] id=50, done, 📅 2024-01-01 [[wikilink link bare]] => UID:4a9a4ef51c307b79@obsidian-ical-plugin UID:e4d5bde1b4039a9d@obsidian-ical-plugin
+- [x] id=54, done, 📅 2024-01-01 [[wikilink link bare|wikilink title]] => UID:5bd67e694565fa0d@obsidian-ical-plugin UID:a8ebaf058a538cb1@obsidian-ical-plugin
+- [x] id=58, done, 📅 2024-01-01 [markdown title](markdown link) => UID:a09c97f451fc52c0@obsidian-ical-plugin UID:da935f225f171cce@obsidian-ical-plugin
 - [x] id=6, #tag, done, no dates => UID:269beec1b77e18b5@obsidian-ical-plugin
-- [x] id=62, done, [due:: 2024-01-01] => UID:fa0e6f63a85ee217@obsidian-ical-plugin UID:df1150ef6acfcf0b@obsidian-ical-plugin
-- [x] id=66, #tag, done, [due:: 2024-01-01] => UID:25d4ec84c39255a0@obsidian-ical-plugin UID:0f9915d28db8e86e@obsidian-ical-plugin
-- [x] id=70, done, [due:: 2024-01-01] [[wikilink link bare]] => UID:2941c37af7e5825e@obsidian-ical-plugin UID:1889f370888d0844@obsidian-ical-plugin
-- [x] id=74, done, [due:: 2024-01-01] [[wikilink link bare|wikilink title]] => UID:67346642d9c853f6@obsidian-ical-plugin UID:742103287b6746cc@obsidian-ical-plugin
-- [x] id=78, done, [due:: 2024-01-01] [markdown title](markdown link) => UID:2c0dc98fcbb8be8b@obsidian-ical-plugin UID:bf4bfd9b5663603f@obsidian-ical-plugin
-- [x] id=82, done, 📅 2024-01-01 => UID:f5a842a992a36975@obsidian-ical-plugin UID:377a1645212a3369@obsidian-ical-plugin
-- [x] id=86, done, 📅 2024-01-01 ➕ 2024-01-01 => UID:1d0fea5218de74be@obsidian-ical-plugin UID:7a54eb18a30fbfe4@obsidian-ical-plugin
-- [x] id=90, done, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 => UID:2c4e5e55e5126c59@obsidian-ical-plugin UID:81ddc6019aa1b53d@obsidian-ical-plugin
-- [x] id=94, done, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 => UID:382e0416dbacd34a@obsidian-ical-plugin UID:5784fdac13ad7740@obsidian-ical-plugin
-- [x] id=98, done, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ✅ 2024-01-01 => UID:e2eedfadda49d809@obsidian-ical-plugin UID:a08e906915f1e50d@obsidian-ical-plugin
-- [ ] Prep for the 2pm review 📅 2026-12-16 10:00 - 11:00 => UID:423fe77fdb1d06d3@obsidian-ical-plugin UID:b186152b0a0de3b7@obsidian-ical-plugin
-- [ ] Meeting 10-11:30 📅 2026-12-16 10:00 - 11:30 => UID:d80f52e83587c93c@obsidian-ical-plugin UID:d782d516c88eb30a@obsidian-ical-plugin
-- [ ] Meeting 10:00 📅 2026-12-16 => UID:e7b818af0db16c83@obsidian-ical-plugin UID:ce60257bcf563fc7@obsidian-ical-plugin
-- [ ] 14:00 Meeting 📅 2026-12-16 => UID:bc3c75ec42717b00@obsidian-ical-plugin UID:36c8fa2a93fce30e@obsidian-ical-plugin
-- [ ] Meeting 📅 2026-12-16 14:00 => UID:bc3c75ec42717b00@obsidian-ical-plugin UID:36c8fa2a93fce30e@obsidian-ical-plugin
-- [ ] Meeting [due:: 2026-12-16] 14:00 => UID:bc3c75ec42717b00@obsidian-ical-plugin UID:36c8fa2a93fce30e@obsidian-ical-plugin
-- [ ] Meeting [due:: 2026-12-16] 14:00 - 15:00 notes => UID:a1e92c0f9e5fc3ab@obsidian-ical-plugin UID:d94b911b8fed9d1f@obsidian-ical-plugin
-- [ ] Meeting at 9am [scheduled:: 2026-12-16] 14:00 => UID:8eff9fb3ced5d1ff@obsidian-ical-plugin UID:a47eab5f3bf0fec3@obsidian-ical-plugin
-- [x] Done 📅 2026-12-16 14:00 ✅ 2026-12-16 => UID:c8ee64faf8492646@obsidian-ical-plugin UID:50564bf01807ccfc@obsidian-ical-plugin
-- [x] Done at 3pm 📅 2026-12-16 ✅ 2026-12-16 18:00 => UID:bfa99bb8ebba7ecc@obsidian-ical-plugin UID:39db25c63fa4213a@obsidian-ical-plugin
-- [ ] Trip 🛫 2026-12-15 09:00 📅 2026-12-16 17:00 => UID:9d32a4d2675ad8ae@obsidian-ical-plugin UID:83e7c698ddb65df4@obsidian-ical-plugin
-- [ ] Trip at 7am 🛫 2026-12-15 📅 2026-12-16 17:00 => UID:d44d090deb645919@obsidian-ical-plugin UID:40b55589d524aafd@obsidian-ical-plugin
-- [ ] [[Notes 9:00]] 📅 2026-12-16 10:00 => UID:f3d6982878b4464c@obsidian-ical-plugin UID:26acea569eb8c7ba@obsidian-ical-plugin
-- [ ] [Doc at 9:00](https://example.com) 📅 2026-12-16 10:00 => UID:e2e6d4353a916de9@obsidian-ical-plugin UID:80d39d212f3763ad@obsidian-ical-plugin
-- [ ] Call 📅 2026-12-16 10:00:30 - 11:15:45 => UID:ce396b91ee28cb75@obsidian-ical-plugin UID:64287dbdcb4d1969@obsidian-ical-plugin
-- [ ] Call 📅 2026-12-16 10:00pm => UID:87a3f0411aaa19b5@obsidian-ical-plugin UID:f3710a0d87a542a9@obsidian-ical-plugin
-- [ ] Call 📅 2026-12-16 23:30 - 00:30 => UID:5e48c679b00d92ed@obsidian-ical-plugin UID:bcc9ef355c58cfd1@obsidian-ical-plugin
-- [ ] Call 📅 2026-12-16    10:00 => UID:b74c2050a456cffc@obsidian-ical-plugin UID:a3deaaae36c320ca@obsidian-ical-plugin
+- [x] id=62, done, [due:: 2024-01-01] => UID:bd25e56e0143f012@obsidian-ical-plugin UID:0b4235f415e857b8@obsidian-ical-plugin
+- [x] id=66, #tag, done, [due:: 2024-01-01] => UID:7be36e6d7bf1d439@obsidian-ical-plugin UID:85847529a99bbf5d@obsidian-ical-plugin
+- [x] id=70, done, [due:: 2024-01-01] [[wikilink link bare]] => UID:e6d010abf210655f@obsidian-ical-plugin UID:4c22ce876ce77163@obsidian-ical-plugin
+- [x] id=74, done, [due:: 2024-01-01] [[wikilink link bare|wikilink title]] => UID:da3f4ef3569a32f7@obsidian-ical-plugin UID:aecc129f0047fb2b@obsidian-ical-plugin
+- [x] id=78, done, [due:: 2024-01-01] [markdown title](markdown link) => UID:49143f4a59731756@obsidian-ical-plugin UID:25c2e2e0611369ec@obsidian-ical-plugin
+- [x] id=82, done, 📅 2024-01-01 => UID:625156949594c210@obsidian-ical-plugin UID:86450682c6279bfe@obsidian-ical-plugin
+- [x] id=86, done, 📅 2024-01-01 ➕ 2024-01-01 => UID:b82a39227670593e@obsidian-ical-plugin UID:5dd222c8f2f29d64@obsidian-ical-plugin
+- [x] id=90, done, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 => UID:3e9c89b81caf8d0c@obsidian-ical-plugin UID:05927fc675ab8b7a@obsidian-ical-plugin
+- [x] id=94, done, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 => UID:b37f42e6bccb342a@obsidian-ical-plugin UID:b18a355cc8cde660@obsidian-ical-plugin
+- [x] id=98, done, 📅 2024-01-01 ➕ 2024-01-01 ⏳ 2024-01-01 🛫 2024-01-01 ✅ 2024-01-01 => UID:99dcda62679f3446@obsidian-ical-plugin UID:c2844a08f9d136fc@obsidian-ical-plugin
+- [ ] Prep for the 2pm review 📅 2026-12-16 10:00 - 11:00 => UID:b58c9a98f5c915d4@obsidian-ical-plugin UID:f1f1a3e6e39599b2@obsidian-ical-plugin
+- [ ] Meeting 10-11:30 📅 2026-12-16 10:00 - 11:30 => UID:b525db691e87c8fd@obsidian-ical-plugin UID:a027de05b05b8981@obsidian-ical-plugin
+- [ ] Meeting 10:00 📅 2026-12-16 => UID:39dc7d6173ab8e05@obsidian-ical-plugin UID:d2bb4d6db711c1d9@obsidian-ical-plugin
+- [ ] 14:00 Meeting 📅 2026-12-16 => UID:9280a9c960375dfd@obsidian-ical-plugin UID:e4f13425b2052881@obsidian-ical-plugin
+- [ ] Meeting 📅 2026-12-16 14:00 => UID:9280a9c960375dfd@obsidian-ical-plugin UID:e4f13425b2052881@obsidian-ical-plugin
+- [ ] Meeting [due:: 2026-12-16] 14:00 => UID:9280a9c960375dfd@obsidian-ical-plugin UID:e4f13425b2052881@obsidian-ical-plugin
+- [ ] Meeting [due:: 2026-12-16] 14:00 - 15:00 notes => UID:1dcd5a826264e36e@obsidian-ical-plugin UID:4432c868276be5b4@obsidian-ical-plugin
+- [ ] Meeting at 9am [scheduled:: 2026-12-16] 14:00 => UID:61f57142611e396e@obsidian-ical-plugin UID:565acc28171227b4@obsidian-ical-plugin
+- [x] Done 📅 2026-12-16 14:00 ✅ 2026-12-16 => UID:9ee74c22a1be19ae@obsidian-ical-plugin UID:db07c3c89fcf80f4@obsidian-ical-plugin
+- [x] Done at 3pm 📅 2026-12-16 ✅ 2026-12-16 18:00 => UID:6637f2e77129d9d3@obsidian-ical-plugin UID:028fe3834e987cb7@obsidian-ical-plugin
+- [ ] Trip 🛫 2026-12-15 09:00 📅 2026-12-16 17:00 => UID:c3d7b51c5e42b010@obsidian-ical-plugin UID:8dce3efabe0ca5fe@obsidian-ical-plugin
+- [ ] Trip at 7am 🛫 2026-12-15 📅 2026-12-16 17:00 => UID:47768bd82628b7f4@obsidian-ical-plugin UID:7830e32653b98792@obsidian-ical-plugin
+- [ ] [[Notes 9:00]] 📅 2026-12-16 10:00 => UID:b0d3f58e8790b7a2@obsidian-ical-plugin UID:d12b12d40a8494a8@obsidian-ical-plugin
+- [ ] [Doc at 9:00](https://example.com) 📅 2026-12-16 10:00 => UID:67811de356bc69e7@obsidian-ical-plugin UID:55b8686fbb3327bb@obsidian-ical-plugin
+- [ ] Call 📅 2026-12-16 10:00:30 - 11:15:45 => UID:2d379c68c63fb4b4@obsidian-ical-plugin UID:37ece59641066652@obsidian-ical-plugin
+- [ ] Call 📅 2026-12-16 10:00pm => UID:b94123f6a73669d2@obsidian-ical-plugin UID:a5ae45cc02098178@obsidian-ical-plugin
+- [ ] Call 📅 2026-12-16 23:30 - 00:30 => UID:691376ae916631a2@obsidian-ical-plugin UID:69be9c3454c8c2a8@obsidian-ical-plugin
+- [ ] Call 📅 2026-12-16    10:00 => UID:9aefb476aad61e12@obsidian-ical-plugin UID:a243f34cbfd221b8@obsidian-ical-plugin
 - [ ] Call 📅 2026-12-1610:00 => UID:f27d5187f4c77333@obsidian-ical-plugin
-- [ ] Call 📅 2026-12-16 3 items at 4pm => UID:7a1d1c8ee1c49a6a@obsidian-ical-plugin UID:68e84fd4bcb916a0@obsidian-ical-plugin
-- [ ] Call ➕ 2026-12-01 10:00 📅 2026-12-16 => UID:95aad74df1136d39@obsidian-ical-plugin UID:38ad8ec93a38ea5d@obsidian-ical-plugin
-- [ ] 09:00 - 09:30 Standup 📅 2026-12-17 10:00 => UID:a489c9df09f88ff3@obsidian-ical-plugin UID:3928044bcd5e2317@obsidian-ical-plugin
+- [ ] Call 📅 2026-12-16 3 items at 4pm => UID:9368893082579a9c@obsidian-ical-plugin UID:52312c4e1955542a@obsidian-ical-plugin
+- [ ] Call ➕ 2026-12-01 10:00 📅 2026-12-16 => UID:fbde03e257fb4ebe@obsidian-ical-plugin UID:0c11fa88258e0de4@obsidian-ical-plugin
+- [ ] 09:00 - 09:30 Standup 📅 2026-12-17 10:00 => UID:7c37eecc9cec8cf0@obsidian-ical-plugin UID:603cad4a491dc71e@obsidian-ical-plugin
 - [ ] 09:00 - 09:30 Standup => UID:1f1c2a53c47c18cf@obsidian-ical-plugin
-- [ ] Standup at 9am 🔁 every day 📅 2026-12-16 10:00 => UID:fd569fad21df4f31@obsidian-ical-plugin UID:8d47d06902627fa5@obsidian-ical-plugin
-- [ ] Meeting 📅 2026-12-16 10:00 #work => UID:9f757cfff2b2c87b@obsidian-ical-plugin UID:fa49a9abff4c17cf@obsidian-ical-plugin"
+- [ ] Standup at 9am 🔁 every day 📅 2026-12-16 10:00 => UID:6438213b95bd686f@obsidian-ical-plugin UID:8c400d374f999ed3@obsidian-ical-plugin
+- [ ] Meeting 📅 2026-12-16 10:00 #work => UID:7c648571c2c5415d@obsidian-ical-plugin UID:9c4b235d95127321@obsidian-ical-plugin"
 `;
 
 exports[`output snapshot CreateMultipleEvents 1`] = `

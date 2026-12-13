@@ -178,6 +178,15 @@ describe('Task.getId', () => {
     expect(b.getId()).toMatch(/^[0-9a-f]{16}@obsidian-ical-plugin$/);
   });
 
+  // Fixes #245. bin/test-timezones.sh runs this in six timezones, and the id
+  // must be this exact value in all of them.
+  it('returns the same id whatever timezone the device is in', () => {
+    const allDay = makeDatedTask('Water the plants', [new TaskDate(new Date(2026, 11, 17), TaskDateName.Due)]);
+    const timed = makeDatedTask('Water the plants', [new TaskDate(new Date(2026, 11, 17, 9, 30), TaskDateName.Due)]);
+    expect(allDay.getId()).toEqual('29ddaa500508125c@obsidian-ical-plugin');
+    expect(timed.getId()).toEqual('6700e5b80737641c@obsidian-ical-plugin');
+  });
+
   it('treats an empty discriminator as no discriminator, so single-component ids never move', () => {
     const a = makeDatedTask('Water the plants', [new TaskDate(new Date(2026, 3, 20), TaskDateName.Due)]);
     expect(a.getId('')).toEqual(a.getId());
