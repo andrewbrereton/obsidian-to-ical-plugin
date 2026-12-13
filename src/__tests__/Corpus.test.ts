@@ -9,10 +9,9 @@
 //    events are valid. Known bugs are listed below; a new invalid event fails,
 //    and so does a listed bug that has been fixed, so the list stays accurate.
 //
-// bin/test-timezones.sh runs this in six timezones; the snapshot must match in all.
-// UIDs currently depend on the device's timezone, so the main snapshot replaces
-// them with labels (#1, #2, ...) that still show which components share a UID,
-// and a separate snapshot of the real UIDs runs in UTC only.
+// bin/test-timezones.sh runs this in six timezones; the snapshots must match in all.
+// The main snapshot replaces UIDs with labels (#1, #2, ...) that still show which
+// components share a UID, and a separate snapshot holds the real UIDs.
 
 import * as icalModule from 'ical.js';
 
@@ -113,11 +112,9 @@ describe('output snapshot', () => {
 });
 
 // A changed UID makes calendar apps replace the event, so UIDs must only change
-// on purpose. They depend on the timezone (a date-only task's UID hashes local
-// midnight), so their values are checked in UTC, which CI uses.
-const inUtc = Intl.DateTimeFormat().resolvedOptions().timeZone === 'UTC';
-describe('UID snapshot (UTC only)', () => {
-  (inUtc ? it : it.skip)('PreferDueDate', () => {
+// on purpose, and must not depend on the device's timezone (#245).
+describe('UID snapshot', () => {
+  it('PreferDueDate', () => {
     const uids = corpus.map((line) => `${line} => ${(components(generate(variants[0], [line])).match(/UID:[^ |\n]+/g) ?? []).join(' ')}`);
     expect(uids.join('\n')).toMatchSnapshot();
   });

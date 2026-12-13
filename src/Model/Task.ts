@@ -30,8 +30,10 @@ export class Task {
   // exactly what a single-component Task produces, so the common case is stable.
   public getId(discriminator = ''): string {
     // Sorted so a task keeps its UID when its dates are reordered within the line.
+    // Each date is hashed as the wall-clock time written in the note, not as an
+    // instant, so the UID is the same whatever timezone the device is in (#245).
     const dateKey = this.dates
-      .map((taskDate: TaskDate) => `${taskDate.name}:${taskDate.date.getTime()}`)
+      .map((taskDate: TaskDate) => `${taskDate.name}:${localDateTimeKey(taskDate.date)}`)
       .sort()
       .join(',');
     const input = discriminator === ''
@@ -99,6 +101,13 @@ export class Task {
   public getLocation(): string {
     return this.fileUri;
   }
+}
+
+// YYYYMMDDTHHmmss in the device's timezone, e.g. 20261217T000000.
+function localDateTimeKey(date: Date): string {
+  const pad = (n: number, width = 2) => String(n).padStart(width, '0');
+  return `${pad(date.getFullYear(), 4)}${pad(date.getMonth() + 1)}${pad(date.getDate())}`
+    + `T${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
 }
 
 export function createTaskFromLine(line: string, fileUri: string, dateOverride: Date|null): Task|null {
